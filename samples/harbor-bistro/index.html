@@ -1,24 +1,261 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Harbor Bistro</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbor Bistro | Seafood &amp; Wine on the Water</title>
+<meta name="description" content="Coastal seafood, local oysters and a wine list worth lingering over. Open daily 11am–10pm at 214 Harbor Way.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}body{font-family:Helvetica,Arial,sans-serif;color:#222;line-height:1.6;background:#faf6ee}
-.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
-nav{background:#12263a;color:#fff}nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
-nav b{font-size:1.15rem;letter-spacing:.04em}nav a{color:#e0b86a;text-decoration:none;font-weight:700}
-.hero{background:#12263a;color:#fff;padding:96px 0}.hero small{color:#e0b86a;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem}
-.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.1;margin:14px 0;max-width:680px}.hero p{max-width:520px;opacity:.9;margin-bottom:30px;font-size:1.1rem}
-.btn{display:inline-block;background:#e0b86a;color:#12263a;padding:14px 28px;font-weight:700;text-decoration:none}
-section{padding:72px 0}h2{font-size:1.9rem;margin-bottom:28px}
-.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{background:#fff;padding:26px;border-top:4px solid #e0b86a;box-shadow:0 1px 6px rgba(0,0,0,.06)}.card h3{margin-bottom:6px}
-.contact{background:#12263a;color:#fff}.contact form{display:grid;gap:12px;max-width:480px;margin-top:20px}
-input{padding:12px;border:0;font:inherit}button{background:#e0b86a;color:#12263a;border:0;padding:14px;font-weight:700;cursor:pointer;font:inherit;font-weight:700}
-footer{padding:24px 0;text-align:center;font-size:.8rem;color:#666}footer a{color:#666}
-</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23142C25%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2720%27 text-anchor=%27middle%27 fill=%27%23B5A27C%27 font-family=%27Georgia%27%3EN%3C/text%3E%3C/svg%3E"><meta name="robots" content="noindex"></head><body>
-<nav><div class="wrap"><b>Harbor Bistro</b><a href="#contact">Reserve a table</a></div></nav>
-<header class="hero"><div class="wrap"><small>Seafood &amp; Wine · Open daily 11am–10pm</small><h1>Fresh from the dock to your table.</h1><p>Coastal comfort food, local oysters and a wine list worth lingering over.</p><a class="btn" href="#contact">Reserve a table</a></div></header>
-<section><div class="wrap"><h2>What we do</h2><div class="grid"><div class="card"><h3>Oysters &amp; Raw Bar</h3><p>Daily selection from local farms, shucked to order.</p></div><div class="card"><h3>Chef's Specials</h3><p>A rotating menu built around the morning catch.</p></div><div class="card"><h3>Private Dining</h3><p>Room for up to 30 guests. Perfect for celebrations.</p></div></div></div></section>
-<section class="contact" id="contact"><div class="wrap"><h2>Visit us</h2><p>214 Harbor Way · (555) 010-2040 · Open daily 11am–10pm</p>
-<form onsubmit="event.preventDefault();this.innerHTML='<p>Thanks! This is a demo form.</p>'"><input placeholder="Name"><input placeholder="Party size / date"><button>Request reservation</button></form></div></section>
-<footer>Sample website by <a href="../../">Northline Media</a> · Demo business, not a real company</footer>
-</body></html>
+:root{--kelp:#17332F;--oyster:#EDEEE8;--salt:#FAFAF7;--buoy:#C7362B;--slate:#5C6B68}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Work Sans",Arial,sans-serif;font-size:1.0625rem;line-height:1.6;color:var(--kelp);background:var(--salt)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--buoy);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+h1,h2,h3,.serif{font-family:"Young Serif",Georgia,serif;font-weight:400}
+h2{font-size:clamp(2.1rem,4vw,3rem);line-height:1.08;margin-bottom:16px}
+.btn{display:inline-block;background:var(--buoy);color:#fff;text-decoration:none;font-weight:600;padding:15px 28px;border-radius:4px;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:#A82C23}
+
+/* nav floats over the hero */
+nav{position:absolute;inset:0 0 auto;z-index:2;color:var(--salt)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:84px}
+.brand{font-family:"Young Serif",serif;font-size:1.5rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand svg{width:28px;height:28px}
+nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+nav ul a{text-decoration:none;font-weight:500}
+nav ul a:not(.btn):hover{text-decoration:underline;text-underline-offset:5px}
+nav .btn{padding:10px 18px;font-size:.95rem}
+
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;color:var(--salt);background:var(--kelp)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,51,47,.6) 0%,rgba(23,51,47,0) 26%),linear-gradient(90deg,rgba(23,51,47,.9) 0%,rgba(23,51,47,.65) 42%,rgba(23,51,47,.05) 75%),linear-gradient(0deg,rgba(23,51,47,.7) 0%,rgba(23,51,47,0) 40%)}
+.hero .wrap{position:relative;z-index:1;padding-bottom:72px;width:100%}
+.hero h1{font-size:clamp(2.8rem,6.4vw,5.2rem);line-height:1.02;max-width:12ch;text-shadow:0 2px 24px rgba(15,36,33,.35)}
+.hero p{font-size:1.2rem;max-width:42ch;margin:20px 0 30px;opacity:.95}
+.open{display:inline-flex;align-items:center;gap:9px;background:var(--salt);color:var(--kelp);font-weight:600;font-size:.92rem;padding:7px 14px;border-radius:999px;margin-bottom:24px}
+.open::before{content:"";width:9px;height:9px;border-radius:50%;background:#2E9B5E}
+.hero .row{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.hero .row a.plain{font-weight:600;text-underline-offset:5px}
+
+section{padding:104px 0}
+
+/* menu: the signature */
+.menu{background:var(--oyster)}
+.menu .wrap{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:start}
+.menu figure{position:sticky;top:32px}
+.menu figure img{border-radius:4px;aspect-ratio:5/6;object-fit:cover;width:100%}
+.menu figcaption{font-size:.9rem;color:var(--slate);margin-top:10px}
+.card{background:var(--salt);padding:52px 56px;border:1px solid #D6D9D1;box-shadow:0 1px 0 #D6D9D1,0 24px 40px -28px rgba(23,51,47,.35)}
+.card>p{color:var(--slate);max-width:48ch}
+.course{margin-top:40px}
+.course h3{font-size:1.5rem;padding-bottom:10px;border-bottom:2px solid var(--kelp);margin-bottom:6px}
+.dish{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:10px;padding:13px 0 2px}
+.dish b{font-weight:600}
+.dish i{border-bottom:2px dotted #B4BCB6;transform:translateY(-4px)}
+.dish span{font-family:"Young Serif",serif}
+.dish+small,.course small{display:block;color:var(--slate);font-size:.93rem;max-width:52ch}
+.card .note{margin-top:32px;font-size:.9rem;color:var(--slate)}
+
+/* gallery */
+.gallery .grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:260px 260px;gap:12px;margin-top:40px}
+.gallery img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.gallery .g1{grid-row:1/3}
+.gallery .g4{grid-column:2/4}
+.gallery .intro{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.gallery .intro p{max-width:44ch;color:var(--slate)}
+
+/* private dining band */
+.private{background:var(--kelp);color:var(--salt);padding:88px 0}
+.private .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.private p{opacity:.9;max-width:46ch;margin-bottom:24px}
+.private ul{list-style:none;display:grid;gap:0;border-top:1px solid rgba(250,250,247,.25)}
+.private li{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid rgba(250,250,247,.25)}
+.private li span{font-family:"Young Serif",serif}
+
+/* visit + reserve */
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;margin:28px 0 32px}
+.info dt{font-weight:600}
+.info dd a{font-weight:500}
+.hours{width:100%;border-collapse:collapse;margin-top:8px}
+.hours td{padding:9px 0;border-bottom:1px solid #DDE0D9}
+.hours td:last-child{text-align:right}
+.hours tr.today td{font-weight:600;color:var(--buoy)}
+form{background:var(--oyster);padding:40px;border-radius:4px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form h2{grid-column:1/-1;font-size:2rem;margin:0}
+form p.hint{grid-column:1/-1;color:var(--slate);margin-top:-8px}
+label{display:grid;gap:6px;font-weight:500;font-size:.95rem}
+label.full,form .btn,.done{grid-column:1/-1}
+input,select{font:inherit;padding:12px 13px;border:1px solid #C5CBC3;border-radius:4px;background:var(--salt);color:var(--kelp);width:100%}
+input:focus,select:focus{outline:2px solid var(--kelp);outline-offset:0}
+.done{background:var(--salt);border-left:4px solid #2E9B5E;padding:18px 20px}
+
+footer{background:#0F2421;color:var(--oyster);padding:40px 0;font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  nav ul li:not(:last-child){display:none}
+  .menu .wrap,.private .wrap,.visit .wrap{grid-template-columns:1fr;gap:40px}
+  .menu figure{position:static;max-width:460px}
+  .card{padding:36px 24px}
+  .gallery .grid{grid-template-columns:1fr 1fr;grid-template-rows:220px 180px 180px}
+  .gallery .g1{grid-row:auto;grid-column:1/-1}
+  .gallery .g4{grid-column:1/-1}
+  section{padding:76px 0}
+  form{grid-template-columns:1fr;padding:28px 22px}
+  .brand{font-size:1.25rem;white-space:nowrap}
+  nav .btn{padding:8px 12px;font-size:.88rem;white-space:nowrap}
+  .hero::after{background:linear-gradient(180deg,rgba(23,51,47,.55) 0%,rgba(23,51,47,.45) 35%,rgba(23,51,47,.92) 100%)}
+}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2317332F%27/%3E%3Cpath d=%27M5 19c3.5 0 3.5-3 7-3s3.5 3 7 3 3.5-3 7-3%27 fill=%27none%27 stroke=%27%23C7362B%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+</head>
+<body>
+
+<nav aria-label="Main"><div class="wrap">
+  <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 19c3.5 0 3.5-3 7-3s3.5 3 7 3 3.5-3 7-3 3.5 3 5 3" fill="none" stroke="#FAFAF7" stroke-width="2.6" stroke-linecap="round"/><path d="M3 25c3.5 0 3.5-3 7-3s3.5 3 7 3 3.5-3 7-3 3.5 3 5 3" fill="none" stroke="#C7362B" stroke-width="2.6" stroke-linecap="round"/></svg>Harbor Bistro</a>
+  <ul>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#visit">Hours &amp; location</a></li>
+    <li><a class="btn" href="#reserve">Reserve a table</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero" id="top">
+  <img src="img/terrace.jpg" alt="Covered dining terrace overlooking the water at sunset" width="1600" height="1200" fetchpriority="high">
+  <div class="wrap">
+    <span class="open" id="openNow">Open daily, 11am to 10pm</span>
+    <h1>Fresh from the dock to your table.</h1>
+    <p>Coastal comfort food, local oysters and a wine list worth lingering over, on the terrace at 214 Harbor Way.</p>
+    <div class="row"><a class="btn" href="#reserve">Reserve a table</a><a class="plain" href="#menu">See tonight's menu</a></div>
+  </div>
+</header>
+
+<section class="menu" id="menu"><div class="wrap">
+  <figure>
+    <img src="img/ice.jpg" alt="Fresh fish, crab, prawns and shellfish laid out on crushed ice" width="1000" height="1200" loading="lazy">
+    <figcaption>This morning's catch, before it reached the kitchen.</figcaption>
+  </figure>
+  <div class="card">
+    <h2>Menu</h2>
+    <p>We write the menu around what the boats bring in, so a few dishes change daily. Ask your server about today's catch.</p>
+
+    <div class="course">
+      <h3>Raw bar</h3>
+      <div class="dish"><b>Local oysters, half dozen</b><i></i><span>$21</span></div>
+      <small>Mignonette, lemon, fresh horseradish</small>
+      <div class="dish"><b>Yellowtail crudo</b><i></i><span>$18</span></div>
+      <small>Citrus, chili oil, shaved fennel</small>
+      <div class="dish"><b>Shrimp cocktail</b><i></i><span>$16</span></div>
+      <small>Five Gulf prawns, house cocktail sauce</small>
+    </div>
+
+    <div class="course">
+      <h3>From the dock</h3>
+      <div class="dish"><b>Pan-roasted salmon</b><i></i><span>$32</span></div>
+      <small>Spring greens, charred lemon, brown butter</small>
+      <div class="dish"><b>Catch of the day</b><i></i><span>Market</span></div>
+      <small>Whole fish, grilled over oak, salsa verde</small>
+      <div class="dish"><b>Lobster roll</b><i></i><span>$29</span></div>
+      <small>Toasted brioche, celery, hand-cut fries</small>
+      <div class="dish"><b>Clam linguine</b><i></i><span>$26</span></div>
+      <small>White wine, garlic, parsley, chili flake</small>
+    </div>
+
+    <div class="course">
+      <h3>To finish</h3>
+      <div class="dish"><b>Olive oil cake</b><i></i><span>$11</span></div>
+      <small>Whipped crème fraîche, seasonal fruit</small>
+      <div class="dish"><b>Affogato</b><i></i><span>$9</span></div>
+      <small>Vanilla gelato, espresso, sea salt</small>
+    </div>
+
+    <p class="note">Vegetarian and gluten-free dishes available. Tell us about allergies when you book.</p>
+  </div>
+</div></section>
+
+<section class="gallery" id="gallery"><div class="wrap">
+  <div class="intro">
+    <h2>An evening at Harbor</h2>
+    <p>Sixty seats inside, thirty on the terrace, and the best sunset on the waterfront from April to October.</p>
+  </div>
+  <div class="grid">
+    <img class="g1" src="img/room.jpg" alt="Dining room with wooden chairs and warm pendant lights" width="1000" height="800" loading="lazy">
+    <img src="img/salmon.jpg" alt="Pan-roasted salmon on a bed of greens" width="1000" height="800" loading="lazy">
+    <img src="img/wine.jpg" alt="Friends raising glasses of red wine" width="1000" height="800" loading="lazy">
+    <img class="g4" src="img/table.jpg" alt="Shared plates and glasses on a candlelit table" width="1000" height="800" loading="lazy">
+  </div>
+</div></section>
+
+<div class="private"><div class="wrap">
+  <div>
+    <h2>Private dining</h2>
+    <p>Book the Captain's Room for birthdays, rehearsal dinners and team nights. We plan a set menu with you and pair the wine.</p>
+    <a class="btn" href="#reserve">Ask about a date</a>
+  </div>
+  <ul>
+    <li>Seated dinner<span>Up to 30 guests</span></li>
+    <li>Standing reception<span>Up to 45 guests</span></li>
+    <li>Set menus from<span>$65 per guest</span></li>
+  </ul>
+</div></div>
+
+<section class="visit" id="visit"><div class="wrap">
+  <div class="info">
+    <h2>Hours &amp; location</h2>
+    <dl>
+      <dt>Address</dt><dd>214 Harbor Way, on the north pier</dd>
+      <dt>Phone</dt><dd><a href="tel:+15550102040">(555) 010-2040</a></dd>
+      <dt>Parking</dt><dd>Free in the pier lot after 5pm</dd>
+    </dl>
+    <table class="hours" aria-label="Opening hours">
+      <tbody>
+        <tr data-d="1"><td>Monday</td><td>11am – 10pm</td></tr>
+        <tr data-d="2"><td>Tuesday</td><td>11am – 10pm</td></tr>
+        <tr data-d="3"><td>Wednesday</td><td>11am – 10pm</td></tr>
+        <tr data-d="4"><td>Thursday</td><td>11am – 10pm</td></tr>
+        <tr data-d="5"><td>Friday</td><td>11am – 11pm</td></tr>
+        <tr data-d="6"><td>Saturday</td><td>10am – 11pm</td></tr>
+        <tr data-d="0"><td>Sunday</td><td>10am – 10pm</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <form id="reserve" aria-labelledby="reserveTitle">
+    <h2 id="reserveTitle">Reserve a table</h2>
+    <p class="hint">We confirm every booking by text within the hour.</p>
+    <label class="full">Name<input name="name" autocomplete="name" required></label>
+    <label>Date<input name="date" type="date" required></label>
+    <label>Time<select name="time"><option>5:30pm</option><option>6:00pm</option><option selected>7:00pm</option><option>7:30pm</option><option>8:30pm</option></select></label>
+    <label>Guests<select name="party"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option></select></label>
+    <label>Mobile<input name="phone" type="tel" autocomplete="tel" required></label>
+    <button class="btn" type="submit">Request reservation</button>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <span>Harbor Bistro, 214 Harbor Way</span>
+  <span>Sample website by <a href="../../">Northline Media</a>. Demo business, not a real restaurant.</span>
+</div></footer>
+
+<script>
+// Highlight today's hours
+const d=new Date().getDay();document.querySelector(`.hours tr[data-d="${d}"]`)?.classList.add('today');
+// Demo booking form
+document.getElementById('reserve').addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;
+  const box=document.createElement('p');box.className='done';box.setAttribute('role','status');
+  box.textContent=`Request sent for ${f.party.value} on ${f.date.value} at ${f.time.value}. This is a demo form, so no booking was made.`;
+  f.querySelector('button').replaceWith(box);
+});
+</script>
+</body>
+</html>

@@ -1,24 +1,258 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Greenline Landscaping</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenline Landscaping | Lawn Care, Gardens &amp; Patios</title>
+<meta name="description" content="Weekly lawn care, garden design and patios, handled by a crew that shows up on time. Free quotes across the metro area.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}body{font-family:Helvetica,Arial,sans-serif;color:#222;line-height:1.6;background:#f6f8f2}
-.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
-nav{background:#1f4d2b;color:#fff}nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
-nav b{font-size:1.15rem;letter-spacing:.04em}nav a{color:#f2c14e;text-decoration:none;font-weight:700}
-.hero{background:#1f4d2b;color:#fff;padding:96px 0}.hero small{color:#f2c14e;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem}
-.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.1;margin:14px 0;max-width:680px}.hero p{max-width:520px;opacity:.9;margin-bottom:30px;font-size:1.1rem}
-.btn{display:inline-block;background:#f2c14e;color:#1f4d2b;padding:14px 28px;font-weight:700;text-decoration:none}
-section{padding:72px 0}h2{font-size:1.9rem;margin-bottom:28px}
-.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{background:#fff;padding:26px;border-top:4px solid #f2c14e;box-shadow:0 1px 6px rgba(0,0,0,.06)}.card h3{margin-bottom:6px}
-.contact{background:#1f4d2b;color:#fff}.contact form{display:grid;gap:12px;max-width:480px;margin-top:20px}
-input{padding:12px;border:0;font:inherit}button{background:#f2c14e;color:#1f4d2b;border:0;padding:14px;font-weight:700;cursor:pointer;font:inherit;font-weight:700}
-footer{padding:24px 0;text-align:center;font-size:.8rem;color:#666}footer a{color:#666}
-</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23142C25%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2720%27 text-anchor=%27middle%27 fill=%27%23B5A27C%27 font-family=%27Georgia%27%3EN%3C/text%3E%3C/svg%3E"><meta name="robots" content="noindex"></head><body>
-<nav><div class="wrap"><b>Greenline Landscaping</b><a href="#contact">Get a free quote</a></div></nav>
-<header class="hero"><div class="wrap"><small>Lawn care · Design · Hardscapes</small><h1>A yard you'll be proud to come home to.</h1><p>Weekly lawn care, garden design and patios, handled by a crew that shows up on time.</p><a class="btn" href="#contact">Get a free quote</a></div></header>
-<section><div class="wrap"><h2>What we do</h2><div class="grid"><div class="card"><h3>Lawn Maintenance</h3><p>Mowing, edging and seasonal cleanups on a schedule that suits you.</p></div><div class="card"><h3>Garden Design</h3><p>Planting plans that look good year-round and stay low-maintenance.</p></div><div class="card"><h3>Patios &amp; Walkways</h3><p>Stone and paver installs built to last.</p></div></div></div></section>
-<section class="contact" id="contact"><div class="wrap"><h2>Request a quote</h2><p>Serving the greater metro area · (555) 010-3377 · Mon–Sat 7am–5pm</p>
-<form onsubmit="event.preventDefault();this.innerHTML='<p>Thanks! This is a demo form.</p>'"><input placeholder="Name"><input placeholder="Address / what you need"><button>Request quote</button></form></div></section>
-<footer>Sample website by <a href="../../">Northline Media</a> · Demo business, not a real company</footer>
-</body></html>
+:root{--soil:#2B2419;--moss:#3D6B35;--lime:#C4DB6A;--sage:#EEF1E8;--white:#FBFCF8;--bark:#6E6253}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Schibsted Grotesk",Arial,sans-serif;font-size:1.0625rem;line-height:1.55;color:var(--soil);background:var(--white)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--moss);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+h1,h2{font-weight:900;letter-spacing:-.025em;line-height:1}
+h2{font-size:clamp(2.1rem,4.4vw,3.4rem);margin-bottom:16px;max-width:18ch}
+h3{font-weight:700;font-size:1.3rem;line-height:1.2}
+.lede{font-size:1.2rem;max-width:46ch}
+.muted{color:var(--bark)}
+.btn{display:inline-block;background:var(--moss);color:var(--white);text-decoration:none;font:inherit;font-weight:700;padding:15px 26px;border-radius:12px;border:0;cursor:pointer}
+.btn:hover{background:#2F5629}
+.btn.lime{background:var(--lime);color:var(--soil)}
+.btn.lime:hover{background:#B3CB57}
+
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:80px;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:1.3rem;letter-spacing:-.02em}
+.brand svg{width:32px;height:32px}
+nav ul{display:flex;gap:26px;list-style:none;align-items:center}
+nav ul a{text-decoration:none;font-weight:500}
+nav ul a:not(.btn):hover{text-decoration:underline;text-underline-offset:5px}
+nav .tel{font-weight:700}
+nav .btn{padding:10px 18px}
+
+/* hero */
+.hero{padding:24px 0 0}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,5.4vw,4.5rem)}
+.hero .lede{margin:22px 0 30px}
+.hero .actions{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.hero .actions a.plain{font-weight:700}
+.hero figure{position:relative}
+.hero figure img{width:100%;aspect-ratio:5/6;object-fit:cover;border-radius:220px 18px 220px 18px}
+.badge{position:absolute;left:-28px;bottom:48px;background:var(--lime);padding:18px 22px;border-radius:14px;max-width:230px;font-weight:700;line-height:1.3;box-shadow:0 18px 30px -18px rgba(43,36,25,.5)}
+.badge small{display:block;font-weight:400;margin-top:4px}
+.facts{display:flex;gap:40px;margin-top:44px;padding-top:24px;border-top:2px solid var(--sage);flex-wrap:wrap}
+.facts div{font-size:.95rem}
+.facts b{display:block;font-size:1.6rem;font-weight:900;letter-spacing:-.02em}
+
+section{padding:110px 0}
+
+/* services */
+.services{background:var(--sage);margin-top:96px}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.svc article{background:var(--white);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.svc img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.svc .body{padding:26px 26px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+.svc ul{list-style:none;margin:6px 0 10px;display:grid;gap:6px;font-size:.97rem}
+.svc li{padding-left:22px;position:relative}
+.svc li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:9px 0;background:var(--moss)}
+.svc .from{margin-top:auto;font-weight:700;padding-top:14px;border-top:1px solid var(--sage)}
+
+/* before / after: the signature */
+.ba .wrap{display:grid;grid-template-columns:1fr 1.7fr;gap:56px;align-items:center}
+.compare{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:7/4;--pos:50%;user-select:none;background:var(--soil)}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.compare .before{clip-path:inset(0 calc(100% - var(--pos)) 0 0);filter:sepia(1) saturate(1.25) hue-rotate(-12deg) brightness(.97) contrast(.92)}
+.compare .line{position:absolute;top:0;bottom:0;left:var(--pos);width:4px;margin-left:-2px;background:var(--white);pointer-events:none}
+.compare .knob{position:absolute;top:50%;left:var(--pos);width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:var(--white);display:grid;place-items:center;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.compare .knob svg{width:26px;height:26px}
+.compare .tag{position:absolute;top:16px;background:rgba(43,36,25,.78);color:var(--white);font-weight:700;font-size:.9rem;padding:6px 12px;border-radius:8px;pointer-events:none}
+.compare .tag.l{left:16px}.compare .tag.r{right:16px;background:var(--lime);color:var(--soil)}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.compare:has(input:focus-visible){outline:3px solid var(--moss);outline-offset:4px}
+.ba .caption{margin-top:14px;font-size:.95rem}
+
+/* steps */
+.steps{background:var(--soil);color:var(--sage)}
+.steps ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px;counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid var(--lime);padding-top:22px}
+.steps li::before{content:counter(s);display:block;font-weight:900;font-size:3rem;line-height:1;color:var(--lime);margin-bottom:14px}
+.steps li p{opacity:.85;margin-top:8px}
+
+/* quote */
+.quote .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:64px;align-items:start}
+.quote aside img{border-radius:18px;margin-top:32px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.contact-list{list-style:none;margin-top:24px;display:grid;gap:10px}
+.contact-list b{display:inline-block;min-width:80px}
+form{background:var(--sage);padding:40px;border-radius:18px;display:grid;gap:18px}
+label{display:grid;gap:6px;font-weight:700;font-size:.95rem}
+input,textarea,select{font:inherit;font-weight:400;padding:13px 14px;border:2px solid #D5DBCB;border-radius:10px;background:var(--white);color:var(--soil);width:100%}
+input:focus,textarea:focus,select:focus{border-color:var(--moss);outline:none}
+fieldset{border:0;display:grid;gap:10px}
+legend{font-weight:700;font-size:.95rem;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips label{display:flex;align-items:center;gap:8px;font-weight:500;background:var(--white);border:2px solid #D5DBCB;padding:9px 14px;border-radius:999px;cursor:pointer}
+.chips input{width:auto;accent-color:var(--moss)}
+.chips label:has(input:checked){border-color:var(--moss);background:#E3EDD3}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.done{background:var(--white);border-left:5px solid var(--moss);padding:18px 20px;border-radius:8px}
+
+footer{background:var(--soil);color:var(--sage);padding:36px 0;font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:920px){
+  nav ul li:not(:last-child){display:none}
+  .hero .wrap,.ba .wrap,.quote .wrap{grid-template-columns:1fr;gap:40px}
+  .hero figure img{aspect-ratio:4/3}
+  .badge{left:12px;bottom:-24px}
+  .services{margin-top:72px}
+  .svc,.steps ol{grid-template-columns:1fr}
+  section{padding:80px 0}
+  form{padding:26px 20px}
+  .two{grid-template-columns:1fr}
+  .compare{aspect-ratio:4/3}
+}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%233D6B35%27/%3E%3Cpath d=%27M8 24C8 14 14 8 25 8c0 11-6 16-17 16z%27 fill=%27%23C4DB6A%27/%3E%3C/svg%3E">
+</head>
+<body>
+
+<nav aria-label="Main"><div class="wrap">
+  <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#3D6B35"/><path d="M8 24C8 14 14 8 25 8c0 11-6 16-17 16z" fill="#C4DB6A"/><path d="M8 24 19 13" stroke="#3D6B35" stroke-width="2" stroke-linecap="round"/></svg>Greenline</a>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a class="tel" href="tel:+15550103377">(555) 010-3377</a></li>
+    <li><a class="btn" href="#quote">Get a free quote</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>A yard you'll be proud to come home to.</h1>
+    <p class="lede">Weekly lawn care, garden design and patios, handled by a local crew that shows up when we say we will.</p>
+    <div class="actions"><a class="btn" href="#quote">Get a free quote</a><a class="plain" href="#results">See our work</a></div>
+    <div class="facts">
+      <div><b>14 years</b>in business</div>
+      <div><b>Mon–Sat</b>7am to 5pm</div>
+      <div><b>Licensed</b>and fully insured</div>
+    </div>
+  </div>
+  <figure>
+    <img src="img/home.jpg" alt="Modern home with a neat green lawn and a large tree at dusk" width="1600" height="1067" fetchpriority="high">
+    <p class="badge">Free on-site quotes<small>Usually within 48 hours of your call</small></p>
+  </figure>
+</div></header>
+
+<section class="services" id="services"><div class="wrap">
+  <h2>What we do</h2>
+  <p class="lede muted">Pick one service or hand us the whole yard. Every job gets the same crew lead from start to finish.</p>
+  <div class="svc">
+    <article>
+      <img src="img/seedlings.jpg" alt="Rows of young plants in pots ready for planting" width="1000" height="800" loading="lazy">
+      <div class="body">
+        <h3>Lawn maintenance</h3>
+        <ul><li>Weekly or every-other-week mowing</li><li>Edging, blowing and cleanup</li><li>Spring and fall aeration</li></ul>
+        <p class="from">From $45 per visit</p>
+      </div>
+    </article>
+    <article>
+      <img src="img/path.jpg" alt="Garden path lined with trimmed hedges and flowering shrubs" width="1000" height="800" loading="lazy">
+      <div class="body">
+        <h3>Garden design</h3>
+        <ul><li>Planting plans for sun or shade</li><li>Native, drought-tolerant options</li><li>Drip irrigation installed</li></ul>
+        <p class="from">Design visits from $150</p>
+      </div>
+    </article>
+    <article>
+      <img src="img/yard.jpg" alt="Modern house with a paved driveway and stone front yard" width="1000" height="800" loading="lazy">
+      <div class="body">
+        <h3>Patios and walkways</h3>
+        <ul><li>Natural stone and pavers</li><li>Proper base, built to drain</li><li>5-year workmanship guarantee</li></ul>
+        <p class="from">Priced per project</p>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="ba" id="results"><div class="wrap">
+  <div>
+    <h2>Before and after</h2>
+    <p class="lede muted">A front lawn we brought back from a dry summer with aeration, overseeding and six weeks of care.</p>
+    <p class="caption muted">Drag the handle to compare.</p>
+  </div>
+  <div class="compare" id="compare">
+    <img src="img/lawn.jpg" alt="The lawn after: thick and green" width="1400" height="800" loading="lazy">
+    <img class="before" src="img/lawn.jpg" alt="The lawn before: dry and patchy" width="1400" height="800" loading="lazy">
+    <span class="tag l">Before</span><span class="tag r">After</span>
+    <span class="line"></span>
+    <span class="knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 3 12l6 6M15 6l6 6-6 6" fill="none" stroke="#2B2419" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
+  </div>
+</div></section>
+
+<section class="steps"><div class="wrap">
+  <h2>How a job works</h2>
+  <ol>
+    <li><h3>We visit</h3><p>A crew lead walks the yard with you, measures up and listens to what you want.</p></li>
+    <li><h3>You get a fixed price</h3><p>A written quote within two days. The price on the quote is the price you pay.</p></li>
+    <li><h3>We get to work</h3><p>We book a start date that suits you and text you the morning we arrive.</p></li>
+  </ol>
+</div></section>
+
+<section class="quote" id="quote"><div class="wrap">
+  <aside>
+    <h2>Request a free quote</h2>
+    <p class="lede muted">Tell us a little about your yard. We'll call to book a visit.</p>
+    <ul class="contact-list">
+      <li><b>Call</b> <a href="tel:+15550103377">(555) 010-3377</a></li>
+      <li><b>Hours</b> Monday to Saturday, 7am to 5pm</li>
+      <li><b>Area</b> The whole metro area, no travel fee</li>
+    </ul>
+    <img src="img/path.jpg" alt="" width="1000" height="800" loading="lazy">
+  </aside>
+  <form id="quoteForm">
+    <div class="two">
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+    </div>
+    <label>Street address<input name="address" autocomplete="street-address" required></label>
+    <fieldset>
+      <legend>What do you need?</legend>
+      <div class="chips">
+        <label><input type="checkbox" name="svc" value="Lawn care" checked>Lawn care</label>
+        <label><input type="checkbox" name="svc" value="Garden design">Garden design</label>
+        <label><input type="checkbox" name="svc" value="Patio or walkway">Patio or walkway</label>
+        <label><input type="checkbox" name="svc" value="Cleanup">Seasonal cleanup</label>
+      </div>
+    </fieldset>
+    <label>Yard size<select name="size"><option>Small, under 2,000 sq ft</option><option selected>Medium, 2,000 to 6,000 sq ft</option><option>Large, over 6,000 sq ft</option><option>Not sure</option></select></label>
+    <label>Anything else?<textarea name="notes" rows="4"></textarea></label>
+    <button class="btn" type="submit">Request quote</button>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <span>Greenline Landscaping, licensed and insured</span>
+  <span>Sample website by <a href="../../">Northline Media</a>. Demo business, not a real company.</span>
+</div></footer>
+
+<script>
+const cmp=document.getElementById('compare'),range=cmp.querySelector('input');
+range.addEventListener('input',()=>cmp.style.setProperty('--pos',range.value+'%'));
+document.getElementById('quoteForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const p=document.createElement('p');p.className='done';p.setAttribute('role','status');
+  p.textContent=`Thanks, ${e.target.name.value.split(' ')[0]}. This is a demo form, so nothing was sent. On the real site, we'd call you within one business day.`;
+  e.target.querySelector('button').replaceWith(p);
+});
+</script>
+</body>
+</html>
