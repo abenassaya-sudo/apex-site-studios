@@ -118,6 +118,13 @@ input,textarea{font:inherit;font-weight:400;padding:13px 14px;border:2px solid v
 input:focus,textarea:focus{border-color:var(--navy);outline:none}
 form button{font:inherit;font-weight:700;font-variation-settings:"wdth" 110;background:var(--navy);color:var(--paper);border:0;padding:16px;border-radius:999px;cursor:pointer;font-size:1.05rem;margin-top:6px}
 form button:hover{background:#1B3657}
+form button:disabled{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.status:empty{display:none}
+.status{padding:14px 16px;border-radius:10px;background:#fff;border-left:5px solid var(--navy)}
+.status.err{border-left-color:#B42318}
+.sent{display:grid;gap:10px}
+.sent h3{font-variation-settings:var(--wide);font-weight:800;font-size:1.6rem}
 
 footer{background:var(--navy);color:var(--paper);padding:56px 0 40px}
 footer .wrap{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
@@ -246,12 +253,16 @@ footer p{opacity:.75;font-size:.95rem}
     <p class="lede">Send a few details. We reply within one business day with a free idea for your homepage.</p>
     <figure><img src="assets/img/coffee.jpg" alt="Two people clinking coffee cups with latte art" width="1200" height="1400" loading="lazy"></figure>
   </div>
-  <form action="mailto:hello@northlinemedia.co" method="post" enctype="text/plain">
+  <form id="contactForm" action="https://formsubmit.co/hello@northlinemedia.co" method="POST">
+    <input type="hidden" name="_subject" value="New website inquiry from northline">
+    <input type="hidden" name="_template" value="table">
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label>Your name<input name="name" autocomplete="name" required></label>
     <label>Business name<input name="business" autocomplete="organization" required></label>
     <label>Email<input name="email" type="email" autocomplete="email" required></label>
     <label>What do you need?<textarea name="message" rows="5"></textarea></label>
     <button type="submit">Send details</button>
+    <p class="status" role="status" aria-live="polite"></p>
   </form>
 </div></section>
 
@@ -260,5 +271,26 @@ footer p{opacity:.75;font-size:.95rem}
   <p>Northline Media, 568 31st Street, Manhattan Beach, CA 90266<br>© 2026</p>
 </div></footer>
 
+<script>
+// Sends the contact form through FormSubmit without leaving the page.
+// If JavaScript is off, the form still posts normally to the same address.
+const form=document.getElementById('contactForm');
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const btn=form.querySelector('button'),status=form.querySelector('.status');
+  btn.disabled=true;btn.textContent='Sending…';status.textContent='';status.classList.remove('err');
+  try{
+    const res=await fetch(form.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{Accept:'application/json'},body:new FormData(form)});
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok||data.success==='false'||data.success===false)throw new Error(data.message||'Request failed');
+    const first=form.name.value.trim().split(' ')[0];
+    form.innerHTML=`<div class="sent" role="status"><h3>Thanks, ${first.replace(/[<>&"]/g,'')}.</h3><p>We got your details and will reply within one business day.</p></div>`;
+  }catch(err){
+    status.classList.add('err');
+    status.textContent="Your message didn't send. Check your connection and try again, or email hello@northlinemedia.co.";
+    btn.disabled=false;btn.textContent='Send details';
+  }
+});
+</script>
 </body>
 </html>
