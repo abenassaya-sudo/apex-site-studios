@@ -72,12 +72,13 @@ section{padding:110px 0}
 
 /* work */
 .work .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:48px}
-.site{text-decoration:none;display:block}
+.site{text-decoration:none;display:block;min-width:0}
 .site:first-child{grid-column:1/-1}
 .frame{border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(16,36,62,.45)}
 .bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#E6EBEA}
 .bar i{width:10px;height:10px;border-radius:50%;background:#C3CECC}
-.bar em{font-style:normal;font-size:.8rem;margin-left:12px;background:#fff;padding:3px 14px;border-radius:999px;color:#4B5D70}
+.bar em{font-style:normal;font-size:.8rem;margin-left:12px;background:#fff;padding:3px 14px;border-radius:999px;color:#4B5D70;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .tag{margin-left:auto;flex-shrink:0;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);background:var(--glass);padding:3px 10px;border-radius:999px}
 .frame img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .5s ease}
 .site:first-child .frame img{aspect-ratio:21/9}
 .site:hover .frame img{transform:scale(1.03)}
@@ -110,7 +111,8 @@ ul.incl li::before{content:"";position:absolute;left:4px;top:19px;width:14px;hei
 /* contact */
 .contact{background:var(--sign)}
 .contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
-.contact .lede{margin-bottom:28px}
+.contact .lede{margin-bottom:20px}
+.contact .who{font-weight:600;max-width:44ch;margin-bottom:28px}
 .contact figure img{border-radius:14px;aspect-ratio:1/1;object-fit:cover;width:100%;max-width:420px}
 form{display:grid;gap:14px;background:var(--paper);padding:36px;border-radius:14px}
 label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
@@ -155,7 +157,10 @@ footer p{opacity:.75;font-size:.95rem}
 <meta property="og:title" content="Apex Site Studios | Websites for Local Businesses">
 <meta property="og:description" content="Clean, fast, mobile-friendly websites for local businesses at a flat price.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/img/florist.jpg">
+<meta property="og:url" content="https://apexsitestudios.com/">
+<meta property="og:image" content="https://apexsitestudios.com/assets/img/florist.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://apexsitestudios.com/">
 </head>
 <body>
 
@@ -195,20 +200,20 @@ footer p{opacity:.75;font-size:.95rem}
 </div></div>
 
 <section class="work" id="work"><div class="wrap">
-  <h2>Sample work</h2>
-  <p class="lede">Sites built for the kind of businesses we work with. Every one works on phones and loads fast.</p>
+  <h2>Concept samples</h2>
+  <p class="lede">Made-up businesses, built to show what your site could look like. Every one works on phones and loads fast.</p>
   <div class="grid">
     <a class="site" href="samples/harbor-bistro/">
-      <div class="frame"><div class="bar"><i></i><i></i><i></i><em>harborbistro.com</em></div><img src="assets/img/bistro.jpg" alt="Restaurant dining room with wooden chairs and pendant lights" width="1400" height="900" loading="lazy"></div>
-      <div class="meta"><div><h3>Harbor Bistro</h3><p>A restaurant site with menu, hours, reservations and a photo gallery on one scrolling page.</p></div><span class="go">View the site</span></div>
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><em>harborbistro.com</em><b class="tag">Concept</b></div><img src="assets/img/bistro.jpg" alt="Restaurant dining room with wooden chairs and pendant lights" width="1400" height="900" loading="lazy"></div>
+      <div class="meta"><div><h3>Harbor Bistro</h3><p>A restaurant site with menu, hours, reservations and a photo gallery on one scrolling page.</p></div><span class="go">View the concept</span></div>
     </a>
     <a class="site" href="samples/greenline-landscaping/">
-      <div class="frame"><div class="bar"><i></i><i></i><i></i><em>greenlinelandscaping.com</em></div><img src="assets/img/lawn.jpg" alt="Modern home with a freshly cut lawn at dusk" width="1000" height="800" loading="lazy"></div>
-      <div class="meta"><div><h3>Greenline Landscaping</h3><p>Services, before-and-after photos and a quote request form.</p></div><span class="go">View the site</span></div>
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><em>greenlinelandscaping.com</em><b class="tag">Concept</b></div><img src="assets/img/lawn.jpg" alt="Modern home with a freshly cut lawn at dusk" width="1000" height="800" loading="lazy"></div>
+      <div class="meta"><div><h3>Greenline Landscaping</h3><p>Services, before-and-after photos and a quote request form.</p></div><span class="go">View the concept</span></div>
     </a>
     <a class="site" href="samples/ironworks-fitness/">
-      <div class="frame"><div class="bar"><i></i><i></i><i></i><em>ironworksfitness.com</em></div><img src="assets/img/gym.jpg" alt="Gym floor with rows of dumbbells" width="1000" height="800" loading="lazy"></div>
-      <div class="meta"><div><h3>Ironworks Fitness</h3><p>Class schedule, membership plans and a free-trial signup.</p></div><span class="go">View the site</span></div>
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><em>ironworksfitness.com</em><b class="tag">Concept</b></div><img src="assets/img/gym.jpg" alt="Gym floor with rows of dumbbells" width="1000" height="800" loading="lazy"></div>
+      <div class="meta"><div><h3>Ironworks Fitness</h3><p>Class schedule, membership plans and a free-trial signup.</p></div><span class="go">View the concept</span></div>
     </a>
   </div>
 </div></section>
@@ -233,8 +238,8 @@ footer p{opacity:.75;font-size:.95rem}
   <div class="photo"><img src="assets/img/checkout.jpg" alt="Customer paying at a tablet checkout on a café counter" width="1200" height="1300" loading="lazy"></div>
   <div class="card">
     <h2>One price, everything included</h2>
-    <div class="price">$500</div>
-    <p class="price-note">Paid once. No monthly design fees.</p>
+    <div class="price">$750</div>
+    <p class="price-note">Paid once. No monthly design fees. Your domain name is separate, about $15 a year.</p>
     <ul class="incl">
       <li>Up to 5 pages, designed for your brand</li>
       <li>Works on phones, tablets and desktops</li>
@@ -251,6 +256,7 @@ footer p{opacity:.75;font-size:.95rem}
   <div>
     <h2>Tell us about your business</h2>
     <p class="lede">Send a few details. We reply within one business day with a free idea for your homepage.</p>
+    <p class="who">Apex Site Studios is run by Adam Benassaya in Manhattan Beach, California. When you write in, you are writing to me.</p>
     <figure><img src="assets/img/coffee.jpg" alt="Two people clinking coffee cups with latte art" width="1200" height="1400" loading="lazy"></figure>
   </div>
   <form id="contactForm" action="https://formsubmit.co/abenassaya@gmail.com" method="POST">
