@@ -269,11 +269,10 @@ footer p{opacity:.75;font-size:.95rem}
     <p class="lede">Send a few details. We reply within one business day with a free idea for your homepage.</p>
     <figure><img src="assets/img/coffee.jpg" alt="Two people clinking coffee cups with latte art" width="1200" height="1400" loading="lazy"></figure>
   </div>
-  <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
-    <input type="hidden" name="access_key" value="1ba6ae12-895b-4cf0-9559-742a53a4f8af">
-    <input type="hidden" name="subject" value="New website inquiry from Apex Site Studios">
-    <input type="hidden" name="from_name" value="Apex Site Studios website">
-    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <form id="contactForm" action="https://formsubmit.co/e638122342c230acf53ca74a2d386738" method="POST">
+    <input type="hidden" name="_subject" value="New website inquiry from Apex Site Studios">
+    <input type="hidden" name="_template" value="table">
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label>Your name<input name="name" autocomplete="name" required></label>
     <label>Business name<input name="business" autocomplete="organization" required></label>
     <label>Email<input name="email" type="email" autocomplete="email" required></label>
@@ -289,7 +288,7 @@ footer p{opacity:.75;font-size:.95rem}
 </div></footer>
 
 <script>
-// Sends the contact form through Web3Forms without leaving the page.
+// Sends the contact form through FormSubmit without leaving the page.
 // If JavaScript is off, the form still posts normally to the same address.
 const form=document.getElementById('contactForm');
 form.addEventListener('submit',async e=>{
@@ -297,7 +296,7 @@ form.addEventListener('submit',async e=>{
   // Show the thank-you right away; the message keeps sending in the background
   // (keepalive lets it finish even if the visitor leaves the page).
   const data=new FormData(form);
-  const url=form.action;
+  const url=form.action.replace('formsubmit.co/','formsubmit.co/ajax/');
   const first=form.name.value.trim().split(' ')[0].replace(/[<>&"]/g,'');
   form.innerHTML=`<div class="sent" role="status"><h3>Thanks, ${first}.</h3><p>We got your details and will reply within one business day.</p></div>`;
   try{
