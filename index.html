@@ -152,19 +152,16 @@ legend,.controls label{font-weight:700;margin-bottom:10px;display:block}
 .claim{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin-top:30px}
 .claim p{max-width:44ch}
 
-/* work: real captures that scroll themselves */
+/* work: real captures that travel with your scroll */
 .work{background:var(--navy);color:var(--paper)}
 .sites{margin-top:60px;display:grid;gap:clamp(70px,9vw,120px)}
 .site{display:grid;grid-template-columns:1.75fr 1fr;gap:clamp(28px,5vw,72px);align-items:end;text-decoration:none}
 .site:nth-child(even){grid-template-columns:1fr 1.75fr}
 .site:nth-child(even) .frame{order:2}
 .frame{border-radius:12px;overflow:hidden;background:#fff;isolation:isolate}
-.site:hover .pane img{animation-play-state:paused}
 .pane{aspect-ratio:16/10;overflow:hidden}
 .pane{contain:paint}
-.pane img{width:100%;animation:tour 18s cubic-bezier(.45,0,.55,1) infinite alternate paused;backface-visibility:hidden}
-.pane.go img{animation-play-state:running}
-@keyframes tour{0%,8%{transform:translate3d(0,0,0)}92%,to{transform:translate3d(0,-73.3%,0)}}
+.pane img{width:100%;will-change:transform;backface-visibility:hidden}
 .site h3{font-size:clamp(1.6rem,2.6vw,2.3rem);font-stretch:125%;font-weight:800}
 .site p{margin:12px 0 20px;max-width:34ch;color:var(--glass)}
 
@@ -205,6 +202,7 @@ footer{background:var(--night);color:var(--paper);padding:56px 0 40px}
 footer .wrap{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
 footer .logo{font-size:clamp(1.5rem,4vw,2.4rem)}
 footer p{color:var(--glass);font-size:.95rem}
+footer strong{color:var(--paper);font-size:1.05rem}
 
 @media (max-width:900px){
   nav{padding:12px 0}
@@ -236,7 +234,7 @@ footer p{color:var(--glass);font-size:.95rem}
   .price{font-size:3.5rem}.price small{display:block;font-size:1rem;margin:6px 0 0}
   form{padding:24px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.pane img{animation:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -377,7 +375,7 @@ footer p{color:var(--glass);font-size:.95rem}
 
 <footer><div class="wrap">
   <a class="logo" href="#top">Apex Site Studios</a>
-  <p>Apex Site Studios, 568 31st Street, Manhattan Beach, CA 90266<br>© 2026</p>
+  <p><strong>Adam Benassaya, Founder</strong><br>Apex Site Studios, 568 31st Street, Manhattan Beach, CA 90266<br>© 2026</p>
 </div></footer>
 
 <script>
@@ -446,9 +444,24 @@ form.addEventListener('submit',async e=>{
     $('contact').scrollIntoView()};
   show();
 
-  // nav gets a solid bar once the climb is behind you; sample captures tour themselves while on screen
+  // nav gets a solid bar once the climb is behind you; sample captures glide with your scroll
   const nav=document.querySelector('nav'),climb=$('top');
-  const eye=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('go',e.isIntersecting)),{threshold:.35});document.querySelectorAll('.pane').forEach(p=>eye.observe(p));
+  // Positions are measured once, not on every scroll, and each capture eases toward
+  // its target every frame, so uneven touch scrolling never shows as a jump.
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const panes=[...document.querySelectorAll('.pane')].map(el=>({el,im:el.firstElementChild,y:null,on:false}));
+    let vh=0,vw=0,live=false,last=0;
+    const measure=()=>{if(innerWidth!==vw){vw=innerWidth;vh=innerHeight}for(const p of panes){p.top=p.el.getBoundingClientRect().top+scrollY;p.max=p.im.offsetHeight-p.el.offsetHeight}};
+    const glide=now=>{const k=1-Math.exp(-Math.min(.05,(now-last)/1000)*9);last=now;live=false;
+      for(const p of panes){if(!p.on)continue;live=true;
+        const goal=Math.min(1,Math.max(0,(vh*.55-(p.top-scrollY))/(vh*.75)))*p.max;
+        const y=p.y===null||Math.abs(goal-p.y)<.05?goal:p.y+(goal-p.y)*k;
+        if(y!==p.y){p.y=y;p.im.style.transform=`translate3d(0,${-y.toFixed(2)}px,0)`}}
+      if(live)requestAnimationFrame(glide)};
+    const eye=new IntersectionObserver(es=>{for(const e of es)panes.find(p=>p.el===e.target).on=e.isIntersecting;measure();
+      if(!live&&panes.some(p=>p.on)){live=true;last=performance.now();requestAnimationFrame(glide)}},{rootMargin:'150px 0px'});
+    panes.forEach(p=>eye.observe(p.el));new ResizeObserver(measure).observe(document.body);
+  }
   let q=false;const onScroll=()=>{q=false;nav.classList.toggle('solid',climb.getBoundingClientRect().bottom<80);};
   addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 })();
