@@ -152,7 +152,7 @@ legend,.controls .lb{font-weight:700;margin-bottom:10px;display:block}
 [data-l=split] .hero header{right:48%}
 [data-l=split] .hero header span{display:none}
 [data-l=split] .tx{left:0;width:52%;bottom:0}
-[data-l=split] .h{font-size:3.5rem}
+[data-l=split] .h{font-size:min(3.5rem,7.4cqw)}
 [data-l=sign] .hero{background:var(--ac);color:var(--on)}
 [data-l=sign] .ph{inset:47% 28px 0 40%}
 [data-l=sign] .hero header b{display:none}
@@ -184,9 +184,13 @@ legend,.controls .lb{font-weight:700;margin-bottom:10px;display:block}
   .hero header{padding:22px 20px}
   .hero .tx{padding:20px 20px 30px}
   [data-l=full] .h{font-size:3.2rem}
-  [data-l=split] .ph{inset:0 0 54% 0}
-  [data-l=split] .hero header{right:0;top:47%}
-  [data-l=split] .tx{width:100%}
+  /* stacked in flow: the photo gives up room so the name and headline never collide */
+  [data-l=split] .hero{display:flex;flex-direction:column}
+  [data-l=split] .hero>*{position:relative;inset:auto;width:100%;flex:none}
+  [data-l=split] .hero .ph{flex:1 1 0;min-height:0}
+  [data-l=split] .ph>*{position:absolute;inset:0}
+  [data-l=split] .hero header{inset:auto;padding:20px 20px 0}
+  [data-l=split] .hero .tx{padding-top:14px}
   [data-l=split] .h{font-size:2.6rem}
   [data-l=sign] .big-name{left:20px;right:20px;top:30px}
   [data-l=sign] .ph{inset:33% 20px 44% 20px}
