@@ -50,12 +50,14 @@ nav .btn{padding:10px 20px;font-size:.95rem;white-space:nowrap}
 
 /* the climb: one pinned 3D scene, four stops */
 .climb{position:relative;background:var(--night) url(assets/img/peak-wide.webp) center/cover;color:#fff}
-.climb.live{height:520vh;height:520svh}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.climb.live{height:520vh;height:520lvh;background-image:none}
+.live .stage{background:var(--night) url(assets/img/peak-wide.webp) center/cover}
+.climb.shown .stage{background-image:none}
+.stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
 #scene{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}
 .ready #scene{opacity:1}
-.stage::before,.stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(16,36,62,.82),rgba(16,36,62,.5) 32%,rgba(16,36,62,0) 58%);opacity:var(--dusk,0)}
-.stage::after{background:linear-gradient(90deg,rgba(255,240,222,.9),rgba(255,240,222,.6) 32%,rgba(255,240,222,0) 58%);opacity:var(--dawn,0)}
+.stage::before,.stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(16,36,62,.8),rgba(16,36,62,.62) 22%,rgba(16,36,62,.3) 42%,rgba(16,36,62,.1) 58%,rgba(16,36,62,0) 76%);opacity:var(--dusk,0)}
+.stage::after{background:linear-gradient(90deg,rgba(255,240,222,.88),rgba(255,240,222,.68) 22%,rgba(255,240,222,.32) 42%,rgba(255,240,222,.1) 58%,rgba(255,240,222,0) 76%);opacity:var(--dawn,0)}
 .beats{position:absolute;inset:0;display:grid;z-index:2}
 .beats>.wrap{grid-area:1/1;align-self:center}
 .beat{max-width:35rem}
@@ -150,15 +152,19 @@ legend,.controls label{font-weight:700;margin-bottom:10px;display:block}
 .claim{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin-top:30px}
 .claim p{max-width:44ch}
 
-/* work: real captures that travel as you scroll past */
+/* work: real captures that scroll themselves */
 .work{background:var(--navy);color:var(--paper)}
 .sites{margin-top:60px;display:grid;gap:clamp(70px,9vw,120px)}
 .site{display:grid;grid-template-columns:1.75fr 1fr;gap:clamp(28px,5vw,72px);align-items:end;text-decoration:none}
 .site:nth-child(even){grid-template-columns:1fr 1.75fr}
 .site:nth-child(even) .frame{order:2}
-.frame{border-radius:12px;overflow:hidden;background:#fff}
+.frame{border-radius:12px;overflow:hidden;background:#fff;isolation:isolate}
+.site:hover .pane img{animation-play-state:paused}
 .pane{aspect-ratio:16/10;overflow:hidden}
-.pane img{width:100%;transform:translateY(calc(var(--t,0)*-1%));will-change:transform}
+.pane{contain:paint}
+.pane img{width:100%;animation:tour 18s cubic-bezier(.45,0,.55,1) infinite alternate paused;backface-visibility:hidden}
+.pane.go img{animation-play-state:running}
+@keyframes tour{0%,8%{transform:translate3d(0,0,0)}92%,to{transform:translate3d(0,-73.3%,0)}}
 .site h3{font-size:clamp(1.6rem,2.6vw,2.3rem);font-stretch:125%;font-weight:800}
 .site p{margin:12px 0 20px;max-width:34ch;color:var(--glass)}
 
@@ -208,7 +214,8 @@ footer p{color:var(--glass);font-size:.95rem}
   .wrap{padding:0 20px}
   .stage::before,.stage::after{display:none}
   .climb{background-image:url(assets/img/peak-tall.webp)}
-  .climb.live{height:460vh;height:460svh}
+  .climb.live{height:460vh;height:460lvh}
+  .live .stage{background-image:url(assets/img/peak-tall.webp)}
   .live .beats>.wrap{align-self:start;padding-top:92px}
   .beat h1{font-size:clamp(2.45rem,11.2vw,4rem)}
   .beat p{font-size:1.1rem;margin-top:14px}
@@ -229,7 +236,7 @@ footer p{color:var(--glass);font-size:.95rem}
   .price{font-size:3.5rem}.price small{display:block;font-size:1rem;margin:6px 0 0}
   form{padding:24px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.pane img{animation:none}}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -314,15 +321,15 @@ footer p{color:var(--glass);font-size:.95rem}
   <p class="lede">Sample sites we built to show our range. Open one and click around.</p>
   <div class="sites">
     <a class="site" href="samples/harbor-bistro/">
-      <div class="frame"><div class="bar"><i></i><i></i><i></i><em>Harbor Bistro</em></div><div class="pane"><img src="assets/img/shot-harbor-bistro.webp" alt="Harbor Bistro sample website" width="1100" height="2578" loading="lazy"></div></div>
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><em>Harbor Bistro</em></div><div class="pane"><img src="assets/img/shot-harbor-bistro.webp" alt="Harbor Bistro sample website" width="1100" height="2578" decoding="async" fetchpriority="low"></div></div>
       <div><h3>Harbor Bistro</h3><p>A restaurant site with menu, hours, reservations and a photo gallery on one scrolling page.</p><span class="link">Open the site</span></div>
     </a>
     <a class="site" href="samples/greenline-landscaping/">
-      <div class="frame"><div class="bar"><i></i><i></i><i></i><em>Greenline Landscaping</em></div><div class="pane"><img src="assets/img/shot-greenline-landscaping.webp" alt="Greenline Landscaping sample website" width="1100" height="2578" loading="lazy"></div></div>
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><em>Greenline Landscaping</em></div><div class="pane"><img src="assets/img/shot-greenline-landscaping.webp" alt="Greenline Landscaping sample website" width="1100" height="2578" decoding="async" fetchpriority="low"></div></div>
       <div><h3>Greenline Landscaping</h3><p>Services, before-and-after photos and a quote request form.</p><span class="link">Open the site</span></div>
     </a>
     <a class="site" href="samples/ironworks-fitness/">
-      <div class="frame"><div class="bar"><i></i><i></i><i></i><em>Ironworks Fitness</em></div><div class="pane"><img src="assets/img/shot-ironworks-fitness.webp" alt="Ironworks Fitness sample website" width="1100" height="2578" loading="lazy"></div></div>
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><em>Ironworks Fitness</em></div><div class="pane"><img src="assets/img/shot-ironworks-fitness.webp" alt="Ironworks Fitness sample website" width="1100" height="2578" decoding="async" fetchpriority="low"></div></div>
       <div><h3>Ironworks Fitness</h3><p>Class schedule, membership plans and a free-trial signup.</p><span class="link">Open the site</span></div>
     </a>
   </div>
@@ -439,11 +446,10 @@ form.addEventListener('submit',async e=>{
     $('contact').scrollIntoView()};
   show();
 
-  // nav gets a solid bar once the climb is behind you; captures travel as they pass
-  const nav=document.querySelector('nav'),climb=$('top'),panes=[...document.querySelectorAll('.pane')],still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let q=false;const onScroll=()=>{q=false;nav.classList.toggle('solid',climb.getBoundingClientRect().bottom<80);
-    if(!still)for(const p of panes){const r=p.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)continue;
-      const t=Math.min(1,Math.max(0,(innerHeight*.55-r.top)/(innerHeight*.75))),im=p.firstElementChild;im.style.setProperty('--t',t*(1-r.height/im.offsetHeight)*100)}};
+  // nav gets a solid bar once the climb is behind you; sample captures tour themselves while on screen
+  const nav=document.querySelector('nav'),climb=$('top');
+  const eye=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('go',e.isIntersecting)),{threshold:.35});document.querySelectorAll('.pane').forEach(p=>eye.observe(p));
+  let q=false;const onScroll=()=>{q=false;nav.classList.toggle('solid',climb.getBoundingClientRect().bottom<80);};
   addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 })();
 </script>

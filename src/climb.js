@@ -12,7 +12,7 @@ const noise=(x,z)=>{const i=Math.floor(x),j=Math.floor(z),u=ease(x-i),v=ease(z-j
 const A0=.35,SWEEP=1.5,H=15,R=15.5;
 const vx=Math.sin(A0)*17.2,vz=Math.cos(A0)*17.2;           // the street at the foot of the peak
 const far=[];
-for(let i=0;i<17;i++){const a=i/17*6.283+rnd()*.2,d=42+rnd()*18,near=Math.abs(a-A0-.1)<.5;if(!near)far.push([Math.sin(a)*d,Math.cos(a)*d,5+rnd()*6,12+rnd()*7])}
+for(let i=0;i<17;i++){const a=i/17*6.283+rnd()*.2,d=42+rnd()*18,near=a>A0-.5&&a<A0+1.15;if(!near)far.push([Math.sin(a)*d,Math.cos(a)*d,5+rnd()*6,12+rnd()*7])}
 function height(x,z){
   const r=Math.hypot(x,z),a=Math.atan2(x,z),k=Math.min(1,r/5);
   const re=r*(1+k*(.15*Math.sin(a*5+.9)+.08*Math.sin(a*9+2.1)));
@@ -116,11 +116,11 @@ function build(){
     for(let i=0;i<6;i++)for(const q of[p(i,0),p(i,1),p(i+1,0),p(i+1,0),p(i,1),p(i+1,1)])a.setXYZ(k++,...q);a.needsUpdate=true;fg.computeVertexNormals()};
 
   // clouds: low sea of faceted puffs you rise through
-  const cm=new MeshLambertMaterial({color:'#ffffff',flatShading:true,transparent:true,opacity:.0}),clouds=new Group();scene.add(clouds);
+  const cm=new MeshLambertMaterial({color:'#ffffff',flatShading:true}),clouds=new Group();scene.add(clouds);
   const puff=new IcosahedronGeometry(1,1);
   for(let i=0;i<34;i++){const a=i/34*6.283+rnd()*.2,d=20+rnd()*26,cl=new Group(),n=3+Math.floor(rnd()*3);
     for(let k=0;k<n;k++){const m=new Mesh(puff,cm),s=1.1+rnd()*1.5;m.scale.set(s*1.5,s*.62,s);m.position.set((k-n/2)*1.8,rnd()*.4,rnd()*1.2);m.rotation.y=rnd()*6;cl.add(m)}
-    cl.position.set(Math.sin(a)*d,5.2+rnd()*2.2,Math.cos(a)*d);cl.rotation.y=a;clouds.add(cl)}
+    cl.position.set(Math.sin(a)*d,5.2+rnd()*2.2,Math.cos(a)*d);cl.rotation.y=a;cl.userData={a,y:cl.position.y,k:rnd()*6};clouds.add(cl)}
 
   const keys=[
     {top:'#081629',mid:'#17345A',hor:'#D9632A',fog:'#3A3F5C',hemi:.95,sun:1.0,sc:'#8FB4F0'},
@@ -136,17 +136,20 @@ function build(){
     scene.fog.color.lerpColors(a.fog,b.fog,f);hemi.intensity=mix(a.hemi,b.hemi,f);sun.intensity=mix(a.sun,b.sun,f);sun.color.lerpColors(a.sc,b.sc,f);
     lead.intensity=mix(11,2.5,p);U.star.value=clamp(1-p*2.2);warm.intensity=mix(16,3,p);
     const e=ease(p),ang=camAngle(e)+mx*.07,tall=W/HH<.8;
-    const dist=mix(tall?59:36.5,tall?15.5:12.5,Math.pow(e,tall?.7:1)),y=mix(3.4,16.6,Math.pow(e,.85))+my*.5;
+    const dist=mix(tall?70:36.5,tall?15.5:12.5,Math.pow(e,tall?.7:1)),y=mix(3.4,16.6,Math.pow(e,.85))+my*.5;
+    if(tall){scene.fog.near=mix(62,26,e);scene.fog.far=mix(125,92,e)}else{scene.fog.near=26;scene.fog.far=92}
     cam.position.set(Math.sin(ang)*dist,y,Math.cos(ang)*dist);
     look.set(0,mix(tall?9.2:7.3,14.8,e)+(tall?0:Math.sin(Math.PI*e)*1.9),0);cam.lookAt(look);
-    const ox=tall?0:-.2*W,oy=tall?mix(-.205,-.17,e)*HH:0;cam.setViewOffset(W,HH,ox,oy,W,HH);
+    const ox=tall?0:-.2*W,oy=tall?mix(-.165,-.17,e)*HH:0;cam.setViewOffset(W,HH,ox,oy,W,HH);
     const sa=ang+2.2;U.sun.value.set(Math.sin(ang+Math.PI-.55),mix(-.03,.16,p),Math.cos(ang+Math.PI-.55));
     sun.position.set(Math.sin(sa-3.3)*20,mix(9,15,p),Math.cos(sa-3.3)*20);
     const reach=mix(.1,1,clamp(p/.86));
     for(let i=0;i<L;i++)lamps.setColorAt(i,i/(L-1)<=reach?on:off);lamps.instanceColor.needsUpdate=true;
     hg.setDrawRange(0,Math.floor(reach*(L-1))+1);halo.material.opacity=mix(1,.55,p);
     const h=trail(reach*.975);head.position.copy(h);head.position.y+=.1;head.material.size=2.5+Math.sin(time*2.4)*.25;lead.position.set(h.x*1.05,h.y+.8,h.z*1.05);
-    cm.opacity=mix(0,.94,ease(clamp((p-.25)*2.2)));clouds.visible=cm.opacity>.01;clouds.rotation.y=time*.006;
+    const puffed=ease(clamp((p-.3)*2.4));clouds.visible=puffed>.01;
+    // solid clouds only, and never on the camera's side of the peak
+    if(clouds.visible)for(const c of clouds.children){const u=c.userData,s=puffed*(1-ease(clamp((Math.cos(u.a-ang)+.15)/.4)));c.visible=s>.02;c.scale.setScalar(Math.max(s,.02));c.position.y=u.y-(1-s)*2+Math.sin(time*.35+u.k)*.12}
     flag.rotation.y=ang+.15;wave(time);sky.position.copy(cam.position);
     renderer.render(scene,cam)}
   size();return{draw,size};
@@ -158,14 +161,14 @@ else{
   root.classList.add('live');world.size();
   const spans=[[-1,.17],[.25,.44],[.5,.69],[.8,2]];
   let cur=0,mx=0,my=0,tx=0,ty=0,run=false,first=true;
-  const target=()=>clamp(-root.getBoundingClientRect().top/(root.offsetHeight-innerHeight));
+  const stage=root.querySelector('.stage'),range=()=>root.offsetHeight-stage.offsetHeight,target=()=>clamp(-root.getBoundingClientRect().top/range());let last=0;
   const overlay=p=>{beats.forEach((b,i)=>{const[s,e]=spans[i],o=clamp(Math.min((p-s)/.05+1,(e-p)/.05+1));b.style.opacity=o;b.style.transform=`translateY(${(p<s?1:-1)*(1-o)*26}px)`;b.classList.toggle('on',o>.5)});
     root.style.setProperty('--dusk',clamp((.74-p)/.06)*(.35+.65*clamp(p*3)));root.style.setProperty('--dawn',clamp((p-.74)/.06));nav.classList.toggle('day',p>.72)};
   const paint=(p,t)=>{overlay(p);world.draw(p,t,mx,my)};
   window.__climb=paint;
-  const tick=t=>{if(!run)return;const g=target();cur=first?g:cur+(g-cur)*.1;first=false;mx+=(tx-mx)*.05;my+=(ty-my)*.05;paint(cur,t/1000);root.classList.add('ready');requestAnimationFrame(tick)};
+  const tick=t=>{if(!run)return;const g=target();const dt=Math.min(.05,(t-last)/1000);last=t;cur=first?g:cur+(g-cur)*(1-Math.exp(-dt*8));first=false;const e=1-Math.exp(-dt*3);mx+=(tx-mx)*e;my+=(ty-my)*e;paint(cur,t/1000);if(!root.classList.contains('ready')){root.classList.add('ready');setTimeout(()=>root.classList.add('shown'),900)}requestAnimationFrame(tick)};
   new IntersectionObserver(([e])=>{const was=run;run=e.isIntersecting&&!window.__shot;if(run&&!was)requestAnimationFrame(tick)}).observe(root);
   if(matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=1-e.clientY/innerHeight*2},{passive:true});
-  let lw=innerWidth;addEventListener('resize',()=>{world.size();lw=innerWidth});
-  beats[3].querySelector('a').addEventListener('focus',()=>{if(target()<.8)scrollTo(0,root.offsetTop+(root.offsetHeight-innerHeight)*.95)});
+  let sw=canvas.clientWidth,sh=canvas.clientHeight;addEventListener('resize',()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(w===sw&&h===sh)return;sw=w;sh=h;world.size();paint(cur,last/1000)});
+  beats[3].querySelector('a').addEventListener('focus',()=>{if(target()<.8)scrollTo(0,root.offsetTop+range()*.95)});
 }
