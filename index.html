@@ -533,9 +533,10 @@ form.addEventListener('submit',async e=>{
   // painted-sign layout: biggest lettering that still clears the photo
   const cx=document.createElement('canvas').getContext('2d');
   function fit(){for(const pg of pgs){if(pg.dataset.l!=='sign'||!pg.clientWidth)continue;
-    const e=pg.querySelector('.big-name'),ph=pg.querySelector('.ph');
+    const e=pg.querySelector('.big-name'),ph=pg.querySelector('.ph'),
+      lim=pg.closest('.mock')?Math.min(ph.offsetTop-8,192):ph.offsetTop-8; // on the computer, also stay above the phone
     for(let k=9;k>=1.5;k-=.25){pg.style.setProperty('--ns',k+'rem');const g=getComputedStyle(e);cx.font=`${g.fontWeight} ${g.fontSize} ${g.fontFamily}`;
-      if(e.offsetTop+e.offsetHeight<=ph.offsetTop-8&&e.textContent.split(/\s+/).every(w=>cx.measureText(w).width<=e.clientWidth))break}}}
+      if(e.offsetTop+e.offsetHeight<=lim&&e.textContent.split(/\s+/).every(w=>cx.measureText(w).width<=e.clientWidth))break}}}
   new ResizeObserver(fit).observe(rig);document.fonts&&document.fonts.addEventListener('loadingdone',fit);
 
   // a curtain in the visitor's color sweeps up, the page changes behind it, and the new one rises in
