@@ -93,6 +93,10 @@ legend,.controls label{font-weight:700;margin-bottom:10px;display:block}
 .inks{display:grid;grid-template-columns:repeat(5,44px);gap:12px 14px}
 .inks button{width:44px;height:44px;border-radius:50%;border:4px solid var(--paper);background:var(--c);box-shadow:0 0 0 2px var(--mist)}
 .inks button[aria-pressed=true]{box-shadow:0 0 0 3px var(--navy)}
+.styles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.styles button{border:2px solid var(--mist);background:#fff;border-radius:10px;padding:9px 8px;min-height:48px;font-size:1.02rem;line-height:1.1}
+.styles button:hover{border-color:var(--navy)}
+.styles button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 .mix{width:100%;min-height:52px;border:2px solid var(--navy);border-radius:999px;background:none;font-weight:700;font-stretch:110%;transition:background .15s,color .15s}
 .mix:hover{background:var(--navy);color:#fff}
 .view{min-width:0}
@@ -157,6 +161,63 @@ legend,.controls label{font-weight:700;margin-bottom:10px;display:block}
 .pg[data-l=sign] .h{font-size:1.9rem;line-height:1.1}
 .pg[data-l=sign] .cta{background:var(--on);color:var(--ac)}
 .pg:not([data-l=sign]) .big-name{display:none}
+/* soft: rounded photo resting on a pale ground */
+.pg[data-l=soft]{background:var(--ground);color:var(--ink)}
+.pg[data-l=soft] .ph{inset:22px 22px 22px 53%;border-radius:34px;overflow:hidden}
+.pg[data-l=soft] header{right:48%}
+.pg[data-l=soft] header span{display:none}
+.pg[data-l=soft] .tx{left:0;width:53%;bottom:26px}
+.pg[data-l=soft] .h{font-size:3.5rem;line-height:1.04}
+[data-s=Soft] .r-serv li{border:0;background:var(--ground);border-radius:24px;padding:22px 20px}
+[data-s=Soft] .r-say{background:none;padding:0 28px}
+[data-s=Soft] .r-say img{border-radius:34px}
+/* futuristic: the photo comes out of the dark, lit by their color */
+.pg[data-l=neo]{background:radial-gradient(90% 80% at 0 100%,color-mix(in srgb,var(--ac) 30%,transparent),transparent 70%),#0A0F1C;color:#EEF3FB}
+.pg[data-l=neo] .ph{left:36%}
+.pg[data-l=neo] .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0A0F1C,rgba(10,15,28,.55) 38%,rgba(10,15,28,.1) 75%),linear-gradient(180deg,rgba(10,15,28,.6),transparent 30%)}
+.pg[data-l=neo] .ph{-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
+.pg[data-l=neo] .tx{left:0;width:66%;bottom:12px}
+.pg[data-l=neo] .h{font-size:3.6rem;font-stretch:125%;letter-spacing:-.02em}
+.pg[data-l=neo] header b,[data-s=Futuristic] .rest .t,[data-s=Futuristic] .rest b{font-stretch:125%}
+[data-s=Futuristic] .cta{box-shadow:0 0 34px color-mix(in srgb,var(--ac) 45%,transparent)}
+[data-s=Futuristic] .scr{background:#0A0F1C;color:#EEF3FB}
+[data-s=Futuristic] .r-visit li{border-color:rgba(238,243,251,.2)}
+[data-s=Futuristic] .r-foot{background:#060913}
+/* luxury: centered serif, fine outlined button, dark pages */
+[data-s=Luxury] .pg[data-l=full] .tx{text-align:center;padding-bottom:52px}
+[data-s=Luxury] .pg[data-l=full] .h{max-width:15ch;margin:0 auto;font-size:4.5rem}
+[data-s=Luxury] .pg[data-l=full] .tx p{margin-left:auto;margin-right:auto}
+[data-s=Luxury] .pg[data-l=full] .cta{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+[data-s=Luxury] .r-serv{text-align:center}
+[data-s=Luxury] .r-serv li{border-top-width:1px}
+[data-s=Luxury] .scr{background:#14120F;color:#F4EFE6}
+[data-s=Luxury] .rest .cta{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px var(--ac)}
+[data-s=Luxury] .r-visit li{border-color:rgba(244,239,230,.22)}
+[data-s=Luxury] .r-foot{background:#0C0B09;text-align:center}
+/* playful: their color everywhere, a big round photo, chunky tilted type */
+.pg[data-l=play]{background:var(--ac);color:var(--on)}
+.pg[data-l=play]::before,.pg[data-l=play]::after{content:"";position:absolute;border-radius:50%;background:color-mix(in srgb,var(--ac) 78%,#fff)}
+.pg[data-l=play]::before{width:62cqw;height:62cqw;right:-9cqw;top:-7cqw}
+.pg[data-l=play]::after{width:15cqw;height:15cqw;right:41cqw;bottom:-4cqw}
+.pg[data-l=play] .ph{width:49cqw;height:49cqw;inset:76px 2.5cqw auto auto;border-radius:50%;overflow:hidden;z-index:1}
+.pg[data-l=play] .tx{left:0;width:50%;bottom:20px}
+.pg[data-l=play] .h{font-size:3.4rem;transform:rotate(-3deg);transform-origin:0 100%}
+.pg[data-l=play] .cta{background:var(--on);color:var(--ac)}
+[data-s=Playful] .r-serv li{border:0;border-radius:26px;padding:22px 20px;background:var(--ground)}
+[data-s=Playful] .r-serv li:nth-child(2){background:var(--ac);color:var(--on)}
+[data-s=Playful] .r-say{background:var(--ac);color:var(--on)}
+[data-s=Playful] .r-say .t{transform:rotate(-3deg)}
+/* retro: cream paper, painted name, arched photo with ringed stripes */
+[data-s=Retro] .pg{background:var(--ground);color:var(--ink)}
+[data-s=Retro] .pg .big-name{color:var(--ac)}
+[data-s=Retro] .pg .ph{inset:52% 70px 0 50%;border-radius:999px 999px 0 0;overflow:hidden;clip-path:inset(-60px -60px 0);box-shadow:0 0 0 9px var(--ground),0 0 0 18px var(--ac),0 0 0 27px var(--ground),0 0 0 36px color-mix(in srgb,var(--ac) 62%,#F2B632),0 0 0 45px color-mix(in srgb,var(--ac) 22%,#F2B632)}
+[data-s=Retro] .pg .tx{width:43%}
+[data-s=Retro] .pg .h{font-size:2.2rem}
+[data-s=Retro] .cta,[data-s=Retro] .pg .cta{background:var(--ac);color:var(--on)}
+[data-s=Retro] .scr{background:var(--ground);color:var(--ink)}
+[data-s=Retro] .r-serv li{border-top:9px double var(--ac)}
+[data-s=Retro] .r-say{background:var(--ac);color:var(--on)}
+[data-s=Retro] .r-foot{background:#2A1D14}
 @container (max-width:560px){
   .r-serv,.r-visit{padding:44px 20px}
   .r-serv ul,.r-say,.r-visit{grid-template-columns:1fr}
@@ -172,6 +233,29 @@ legend,.controls label{font-weight:700;margin-bottom:10px;display:block}
   .pg[data-l=split] .tx{width:100%;bottom:4px}
   .pg[data-l=split] .h{font-size:2.2rem}
   .pg[data-l=split] .tx p{margin:10px 0 16px;font-size:1rem}
+  .pg[data-l=soft] .ph{inset:14px 14px 58%;border-radius:26px}
+  .pg[data-l=soft] header{right:0;top:42%}
+  .pg[data-l=soft] .tx{width:100%;bottom:4px}
+  .pg[data-l=soft] .h{font-size:2.2rem}
+  .pg[data-l=soft] .tx p{margin:10px 0 16px;font-size:1rem}
+  [data-s=Soft] .r-serv ul{gap:12px}
+  [data-s=Soft] .r-say{padding:0 14px}[data-s=Soft] .r-say img{border-radius:26px}
+  .pg[data-l=play]::before{width:112cqw;height:112cqw;right:-22cqw;top:-26cqw}
+  .pg[data-l=play]::after{display:none}
+  .pg[data-l=play] .ph{width:66cqw;height:66cqw;max-width:232px;max-height:232px;right:16px;top:60px}
+  .pg[data-l=play] .tx{width:100%;bottom:2px}
+  .pg[data-l=play] .h{font-size:2.2rem}
+  .pg[data-l=play] .tx p{margin:10px 0 14px;font-size:1rem}
+  [data-s=Playful] .r-serv ul{gap:12px}
+  [data-s=Retro] .pg .ph{inset:38% 76px 38% 76px;box-shadow:0 0 0 5px var(--ground),0 0 0 11px var(--ac),0 0 0 17px var(--ground),0 0 0 23px color-mix(in srgb,var(--ac) 62%,#F2B632),0 0 0 29px color-mix(in srgb,var(--ac) 22%,#F2B632)}
+  [data-s=Retro] .pg .tx{width:100%}
+  [data-s=Retro] .pg .h{font-size:1.75rem}
+  .pg[data-l=neo] .ph{inset:0 0 34% 0;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+  .pg[data-l=neo] .ph::after{background:linear-gradient(180deg,rgba(10,15,28,.65),transparent 35%)}
+  .pg[data-l=neo] .tx{width:100%;bottom:4px}
+  .pg[data-l=neo] .h{font-size:2rem;line-height:1.06}
+  [data-s=Luxury] .pg[data-l=full] .h{font-size:2.9rem}
+  [data-s=Luxury] .pg[data-l=full] .tx{padding-bottom:28px}
   .pg[data-l=sign] .big-name{left:20px;right:20px;top:28px;font-size:calc(var(--ns,6rem)*.56)}
   .pg[data-l=sign] .ph{inset:33% 20px 42% 20px}
   .pg[data-l=sign] .tx{width:100%;bottom:4px}
@@ -332,6 +416,7 @@ footer strong{color:var(--paper);font-size:1.05rem}
     <div class="controls">
       <div><label for="biz">Business name</label><input class="name" id="biz" maxlength="28" autocomplete="organization" placeholder="Rosie’s Flowers"></div>
       <fieldset><legend>What you do</legend><div class="trades" id="trades"></div></fieldset>
+      <fieldset><legend>Your style</legend><div class="styles" id="styles"></div></fieldset>
       <fieldset><legend>Your color</legend><div class="inks" id="inks"></div></fieldset>
       <button class="mix" type="button" id="mix">Surprise me</button>
     </div>
@@ -433,55 +518,64 @@ form.addEventListener('submit',async e=>{
 </script>
 <script>
 // Homepage preview: name, trade and colour redraw the sample site as you go.
-// A design can be opened straight from a link: /?name=VIP+Maids&type=Cleaning&color=1f5fd0&look=2#try
+// A design can be opened straight from a link: /?name=VIP+Maids&type=Cleaning&color=1f5fd0&look=soft#try
 (()=>{
   const $=i=>document.getElementById(i),A='Anton',Y='"Young Serif",Georgia,serif',O='Outfit,sans-serif',W='Archivo,sans-serif';
   const G='assets/img/',S='samples/',DAY=['9 to 6','9 to 4','Closed'],FOOD=['7 to 4','7 to 5','8 to 3'];
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // trade: [photo, layout, heading font, weight, sample name, headline, line, button, nav, default colour, radius,
+  // trade: [photo, starting style, sample name, headline, line, button, nav, default colour,
   //         second photo, services, statement, hours]
   const T={
-    Florist:['florist','split',Y,400,'Rosie’s Flowers','Flowers for every good reason','Hand-tied bouquets, made fresh this morning.','Order a bouquet','Shop,Weddings,Visit',3,'999px',S+'greenline-landscaping/img/seedlings.jpg',['Bouquets|Ready today or ordered ahead.','Weddings|From buttonholes to full arches.','Subscriptions|Fresh stems on your table every week.'],'Picked at dawn, on your table by lunch',DAY],
-    Barber:['barber','sign',A,400,'Main St Barbers','Walk in shaggy. Walk out sharp.','Cuts, fades and hot towel shaves.','Book a chair','Services,Barbers,Hours',0,'0',G+'barber.jpg',['Haircuts|Scissors, clippers or both.','Fades|Skin, taper or drop.','Shaves|Hot towel, straight razor.'],'Take a seat. We’ll take it from here.',DAY],
-    Salon:['counter','split',O,600,'Studio Lane','Feel like yourself, only better','Color, cuts and care from people who listen.','Book your visit','Services,Team,Hours',8,'999px',G+'counter.jpg',['Color|Balayage, gloss and gray blending.','Cuts|Shaped to suit how you wear it.','Treatments|Repair, shine and softness.'],'Good hair days start here',DAY],
-    'Café':['cafe','full',O,700,'Corner Cup','Your morning starts here','Good coffee, warm pastries and a seat by the window.','See the menu','Menu,About,Hours',0,'999px',G+'coffee.jpg',['Coffee|Espresso, pour over and cold brew.','Bakes|Out of the oven all morning.','Lunch|Sandwiches, soup and salads.'],'Stay for one more cup',FOOD],
-    Bakery:['bakery','sign',Y,400,'Golden Crust','Baked early. Gone by noon.','Bread, cakes and pastries from scratch.','Order ahead','Bread,About,Orders',4,'8px',G+'coffee.jpg',['Bread|Sourdough, rye and seeded loaves.','Cakes|Made to order for any occasion.','Pastries|Flaky, buttery and still warm.'],'Follow the smell of warm bread',FOOD],
-    Restaurant:['bistro','full',Y,400,'The Long Table','Pull up a chair','Seasonal plates and a short, good wine list.','Reserve a table','Menu,About,Hours',4,'0',S+'harbor-bistro/img/table.jpg',['Dinner|A menu that moves with the season.','Private events|The whole room, just for you.','Wine|A short list, chosen carefully.'],'Come hungry. Stay late.',['5 to 10','5 to 11','4 to 9']],
-    Gym:['gym','full',A,400,'Iron House','Stronger starts today','Coaching and classes for every level.','Try a free class','Classes,Coaches,Join',0,'0',S+'ironworks-fitness/img/coach.jpg',['Coaching|One to one, built around your goal.','Classes|Small groups, all levels.','Open gym|Racks, rowers and room to move.'],'Your first rep is the hardest one',['5 to 10','7 to 6','8 to 4']],
-    Landscaper:['lawn','full',O,600,'Green Acre','Come home to a better yard','Design, planting and weekly care.','Book a visit','Services,Projects,Quote',2,'8px',S+'greenline-landscaping/img/path.jpg',['Design|A plan you can see before we dig.','Planting|Beds, trees and new lawns.','Weekly care|Mowed, edged and tidied.'],'The best room in the house is outside',DAY],
-    Electrician:['electrician','split',W,800,'Bright Electric','Wired right the first time','Repairs, panels and installs, explained in plain English.','Get a quote','Services,About,Call',1,'6px',S+'greenline-landscaping/img/home.jpg',['Repairs|Outlets, breakers and flickering lights.','Panels|Upgrades that keep up with your home.','Installs|Lighting, fans and car chargers.'],'Lights on. Worries off.',DAY],
-    Cleaning:['@'+S+'greenline-landscaping/img/yard.jpg','split',O,600,'Fresh Start','Come home to clean','Homes and offices, spotless on your schedule.','Get a price','Services,About,Hours',1,'10px',S+'greenline-landscaping/img/home.jpg',['Homes|Weekly, biweekly or one time.','Deep cleans|Every corner, top to bottom.','Offices|Before you open or after you close.'],'Take your weekends back',DAY],
-    Shop:['checkout','split',W,800,'Market & Main','Good things, close to home','Stop in, look around and ask us anything.','Plan your visit','Shop,About,Hours',5,'6px',G+'counter.jpg',['In store|Come in and see it for yourself.','Order ahead|We’ll have it ready at the counter.','Gift cards|For when you can’t decide.'],'The local name people remember',DAY]};
+    Florist:['florist','Soft','Rosie’s Flowers','Flowers for every good reason','Hand-tied bouquets, made fresh this morning.','Order a bouquet','Shop,Weddings,Visit',3,S+'greenline-landscaping/img/seedlings.jpg',['Bouquets|Ready today or ordered ahead.','Weddings|From buttonholes to full arches.','Subscriptions|Fresh stems on your table every week.'],'Picked at dawn, on your table by lunch',DAY],
+    Barber:['barber','Retro','Main St Barbers','Walk in shaggy. Walk out sharp.','Cuts, fades and hot towel shaves.','Book a chair','Services,Barbers,Hours',0,G+'barber.jpg',['Haircuts|Scissors, clippers or both.','Fades|Skin, taper or drop.','Shaves|Hot towel, straight razor.'],'Take a seat. We’ll take it from here.',DAY],
+    Salon:['counter','Soft','Studio Lane','Feel like yourself, only better','Color, cuts and care from people who listen.','Book your visit','Services,Team,Hours',8,G+'counter.jpg',['Color|Balayage, gloss and gray blending.','Cuts|Shaped to suit how you wear it.','Treatments|Repair, shine and softness.'],'Good hair days start here',DAY],
+    'Café':['cafe','Playful','Corner Cup','Your morning starts here','Good coffee, warm pastries and a seat by the window.','See the menu','Menu,About,Hours',0,G+'coffee.jpg',['Coffee|Espresso, pour over and cold brew.','Bakes|Out of the oven all morning.','Lunch|Sandwiches, soup and salads.'],'Stay for one more cup',FOOD],
+    Bakery:['bakery','Retro','Golden Crust','Baked early. Gone by noon.','Bread, cakes and pastries from scratch.','Order ahead','Bread,About,Orders',4,G+'coffee.jpg',['Bread|Sourdough, rye and seeded loaves.','Cakes|Made to order for any occasion.','Pastries|Flaky, buttery and still warm.'],'Follow the smell of warm bread',FOOD],
+    Restaurant:['bistro','Luxury','The Long Table','Pull up a chair','Seasonal plates and a short, good wine list.','Reserve a table','Menu,About,Hours',4,S+'harbor-bistro/img/table.jpg',['Dinner|A menu that moves with the season.','Private events|The whole room, just for you.','Wine|A short list, chosen carefully.'],'Come hungry. Stay late.',['5 to 10','5 to 11','4 to 9']],
+    Gym:['gym','Futuristic','Iron House','Stronger starts today','Coaching and classes for every level.','Try a free class','Classes,Coaches,Join',0,S+'ironworks-fitness/img/coach.jpg',['Coaching|One to one, built around your goal.','Classes|Small groups, all levels.','Open gym|Racks, rowers and room to move.'],'Your first rep is the hardest one',['5 to 10','7 to 6','8 to 4']],
+    Landscaper:['lawn','Professional','Green Acre','Come home to a better yard','Design, planting and weekly care.','Book a visit','Services,Projects,Quote',2,S+'greenline-landscaping/img/path.jpg',['Design|A plan you can see before we dig.','Planting|Beds, trees and new lawns.','Weekly care|Mowed, edged and tidied.'],'The best room in the house is outside',DAY],
+    Electrician:['electrician','Professional','Bright Electric','Wired right the first time','Repairs, panels and installs, explained in plain English.','Get a quote','Services,About,Call',1,S+'greenline-landscaping/img/home.jpg',['Repairs|Outlets, breakers and flickering lights.','Panels|Upgrades that keep up with your home.','Installs|Lighting, fans and car chargers.'],'Lights on. Worries off.',DAY],
+    Cleaning:['@'+S+'greenline-landscaping/img/yard.jpg','Professional','Fresh Start','Come home to clean','Homes and offices, spotless on your schedule.','Get a price','Services,About,Hours',1,S+'greenline-landscaping/img/home.jpg',['Homes|Weekly, biweekly or one time.','Deep cleans|Every corner, top to bottom.','Offices|Before you open or after you close.'],'Take your weekends back',DAY],
+    Shop:['checkout','Playful','Market & Main','Good things, close to home','Stop in, look around and ask us anything.','Plan your visit','Shop,About,Hours',5,G+'counter.jpg',['In store|Come in and see it for yourself.','Order ahead|We’ll have it ready at the counter.','Gift cards|For when you can’t decide.'],'The local name people remember',DAY]};
   const C=[['Orange','#F26A1B','#1A0D04','#FFF1E8'],['Blue','#1F5FD0','#FFFFFF','#EAF1FD'],['Green','#1F7A4D','#FFFFFF','#E9F4EE'],['Rose','#C22F5B','#FFFFFF','#FCEBF0'],['Gold','#F2B632','#1F1600','#FDF5E0'],
     ['Navy','#1C3A63','#FFFFFF','#ECF0F6'],['Teal','#11646B','#FFFFFF','#E8F2F2'],['Burgundy','#7B2436','#FFFFFF','#F7ECEE'],['Plum','#5E3370','#FFFFFF','#F3EDF6'],['Charcoal','#2B3038','#FFFFFF','#EFF1F3']];
-  // the only looks "Surprise me" can choose: each is a complete, tested pairing of layout, lettering and corners
-  const D=[['split',Y,400,'999px'],['full',O,600,'10px'],['split',W,800,'6px'],['sign',Y,400,'8px'],['full',Y,400,'0'],['split',O,600,'10px'],['sign',A,400,'0'],['full',W,800,'6px']];
-  let trade='Florist',ink=3,design=null,chosen=false,picked=false,turn=0;
+  // style: [layout, heading font, weight, corners]
+  const D={Professional:['split',W,800,'6px'],Soft:['soft',O,500,'999px'],Luxury:['full',Y,400,'0'],Futuristic:['neo',W,700,'4px'],Playful:['play',O,800,'999px'],Retro:['sign',A,400,'4px']},SK=Object.keys(D);
+  // full-photo lettering would cover the face in the salon photo
+  const lay=()=>trade==='Salon'&&D[style][0]==='full'?'split':D[style][0];
+  const mixW=(h,p)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*p+255*(1-p)).toString(16).padStart(2,'0')).join('');
+  const lum=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+  // some styles bring their own paper; their color is lightened or deepened until it reads clearly on it
+  const tone=c=>{let h=c[1],p=1;
+    if(style==='Retro'){while((lum('#F7EBD3')+.05)/(lum(h)+.05)<4.6)h='#'+[1,3,5].map(i=>Math.round(parseInt(c[1].slice(i,i+2),16)*(p-=.012)).toString(16).padStart(2,'0')).join('');return[h,'#FFF9EC','#F7EBD3','#2A1D14']}
+    if(style==='Futuristic'||style==='Luxury'){while((lum(h)+.05)/.055<5.5)h=mixW(c[1],p-=.04);return style==='Luxury'?[h,'#14120F','#1F1C18','#F4EFE6']:[h,'#0A0F1C','#131B2C','#17202B']}
+    return[c[1],c[2],c[3],'#17202B']};
+  let trade='Florist',ink=3,style='Soft',styled=false,chosen=false,picked=false,turn=0;
   const press=(box,b)=>{for(const x of box.children)x.setAttribute('aria-pressed',x===b)};
   const src=t=>t[0][0]==='@'?t[0].slice(1):G+t[0]+'.jpg';
-  const name=()=>$('biz').value.trim()||T[trade][4];
+  const name=()=>$('biz').value.trim()||T[trade][2];
   const el=(tag,txt,cls)=>Object.assign(document.createElement(tag),{textContent:txt||'',className:cls||''});
   function show(){
-    const t=T[trade],c=C[ink],s=$('mock').style,[lay,font,wt,rad]=design===null?[t[1],t[2],t[3],t[10]]:D[design];
-    $('pg').dataset.l=lay;
-    s.setProperty('--head',font);s.setProperty('--w',wt);s.setProperty('--body',font===W?W:O);s.setProperty('--ac',c[1]);s.setProperty('--on',c[2]);s.setProperty('--ground',c[3]);s.setProperty('--ink','#17202B');s.setProperty('--r',rad);
-    $('m-img').src=src(t);$('m-h').textContent=t[5];$('m-p').textContent=t[6];$('m-cta').textContent=t[7];
-    $('m-nav').replaceChildren(...t[8].split(',').map(x=>el('span',x)));
+    const t=T[trade],c=C[ink],s=$('mock').style,[,font,wt,rad]=D[style],[ac,on,ground,inkText]=tone(c);
+    $('pg').dataset.l=lay();$('mock').dataset.s=style;
+    s.setProperty('--head',font);s.setProperty('--w',wt);s.setProperty('--body',font===W?W:O);s.setProperty('--ac',ac);s.setProperty('--on',on);s.setProperty('--ground',ground);s.setProperty('--ink',inkText);s.setProperty('--r',rad);
+    $('m-img').src=src(t);$('m-h').textContent=t[3];$('m-p').textContent=t[4];$('m-cta').textContent=t[5];
+    $('m-nav').replaceChildren(...t[6].split(',').map(x=>el('span',x)));
     // the rest of the page
     const day=new Date().getDay(),serv=el('div','','r-serv'),say=el('div','','r-say'),visit=el('div','','r-visit'),foot=el('div','','r-foot');
-    const ul=el('ul');ul.append(...t[12].map(x=>{const[a,b]=x.split('|'),li=el('li');li.append(el('b',a),b);return li}));serv.append(el('div','What we do','t'),ul);
-    const im=Object.assign(new Image,{src:t[11],alt:''});say.append(im,el('div',t[13],'t'));
-    const hrs=el('ul');hrs.append(...[['Monday to Friday',day>0&&day<6],['Saturday',day===6],['Sunday',day===0]].map(([d,now],i)=>{const li=el('li','',now?'now':'');li.append(el('span',d),el('span',t[14][i]));return li}));
-    const left=el('div');left.append(el('div','Come say hello','t'),el('p','Your address, map and phone number go here, one tap from a call.'),el('span',t[7],'cta'));visit.append(left,hrs);
-    foot.append(Object.assign(el('b'),{id:'m-foot'}),t[6]);$('rest').replaceChildren(serv,say,visit,foot);
+    const ul=el('ul');ul.append(...t[9].map(x=>{const[a,b]=x.split('|'),li=el('li');li.append(el('b',a),b);return li}));serv.append(el('div','What we do','t'),ul);
+    const im=Object.assign(new Image,{src:t[8],alt:''});say.append(im,el('div',t[10],'t'));
+    const hrs=el('ul');hrs.append(...[['Monday to Friday',day>0&&day<6],['Saturday',day===6],['Sunday',day===0]].map(([d,now],i)=>{const li=el('li','',now?'now':'');li.append(el('span',d),el('span',t[11][i]));return li}));
+    const left=el('div');left.append(el('div','Come say hello','t'),el('p','Your address, map and phone number go here, one tap from a call.'),el('span',t[5],'cta'));visit.append(left,hrs);
+    foot.append(Object.assign(el('b'),{id:'m-foot'}),t[4]);$('rest').replaceChildren(serv,say,visit,foot);
     label()}
   function label(){const n=name();
     $('m-name').textContent=$('m-big').textContent=$('m-foot').textContent=n;
     $('url').textContent=(n.normalize('NFD').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]/g,'')||'yourbusiness')+'.com';
-    fit();$('mock').setAttribute('aria-label',`Preview homepage for ${n}: ${T[trade][5]}`)}
+    fit();$('mock').setAttribute('aria-label',`Preview homepage for ${n}: ${T[trade][3]}`)}
   // painted-sign layout: biggest lettering that still clears the photo
   function fit(){if($('pg').dataset.l!=='sign')return;const e=$('m-big'),s=$('mock').style,ph=$('pg').querySelector('.ph');
-    for(let k=8.5;k>=2;k-=.25){s.setProperty('--ns',k+'rem');if(e.offsetTop+e.offsetHeight<=ph.offsetTop-6&&[...e.textContent.split(/\s+/)].every(w=>{const c=fit.c||(fit.c=document.createElement('canvas').getContext('2d')),g=getComputedStyle(e);c.font=g.fontWeight+' '+g.fontSize+' '+g.fontFamily;return c.measureText(w).width<=e.clientWidth}))break}}
+    for(let k=8.5;k>=2;k-=.25){s.setProperty('--ns',k+'rem');if(e.offsetTop+e.offsetHeight<=ph.offsetTop-(innerWidth<561||$('mock').classList.contains('phone')?34:52)&&[...e.textContent.split(/\s+/)].every(w=>{const c=fit.c||(fit.c=document.createElement('canvas').getContext('2d')),g=getComputedStyle(e);c.font=g.fontWeight+' '+g.fontSize+' '+g.fontFamily;return c.measureText(w).width<=e.clientWidth}))break}}
   new ResizeObserver(fit).observe($('pg'));document.fonts&&document.fonts.addEventListener('loadingdone',fit);
 
   // a new design fades in only once its photo is ready, so nothing pops or flashes
@@ -496,19 +590,21 @@ form.addEventListener('submit',async e=>{
     scr.animate([{opacity:0},{opacity:1}],{duration:420,easing:'ease-out'});out.cancel();
     $('m-img').animate([{transform:'scale(1.05)'},{transform:'none'}],{duration:900,easing:'cubic-bezier(.1,.7,.2,1)'})}
 
-  const setTrade=k=>{trade=k;press($('trades'),[...$('trades').children].find(b=>b.textContent===k));$('biz').placeholder=T[k][4]};
+  const setTrade=k=>{trade=k;press($('trades'),[...$('trades').children].find(b=>b.textContent===k));$('biz').placeholder=T[k][2]};
+  const setStyle=k=>{style=k;press($('styles'),$('styles').children[SK.indexOf(k)])};
   const setInk=i=>{ink=i;press($('inks'),$('inks').children[i])};
   for(const k in T){const b=Object.assign(document.createElement('button'),{type:'button',textContent:k});
-    b.onclick=()=>{picked=true;design=null;setTrade(k);if(!chosen)setInk(T[k][9]);swap()};$('trades').append(b)}
+    b.onclick=()=>{picked=true;setTrade(k);if(!styled)setStyle(T[k][1]);if(!chosen)setInk(T[k][7]);swap()};$('trades').append(b)}
+  for(const k of SK){const b=Object.assign(document.createElement('button'),{type:'button',textContent:k});b.style.fontFamily=D[k][1];b.style.fontWeight=D[k][2];if(k==='Futuristic')b.style.fontStretch='125%';
+    b.onclick=()=>{styled=true;setStyle(k);swap()};$('styles').append(b)}
   C.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.style.setProperty('--c',c[1]);b.setAttribute('aria-label',c[0]);
     b.onclick=()=>{chosen=true;setInk(i);swap()};$('inks').append(b)});
   $('biz').oninput=label;
   $('mix').onclick=()=>{
-    const any=(n,not)=>{let x;do x=Math.random()*n|0;while(x===not);return x},now=design===null?D.findIndex(d=>d[0]===T[trade][1]&&d[1]===T[trade][2]):design;
-    // once they've said who they are, keep their trade and only change the design
+    const any=(n,not)=>{let x;do x=Math.random()*n|0;while(x===not);return x};
+    // once they've said who they are, keep their trade and only change the style and color
     if(!picked&&!$('biz').value.trim()){const ks=Object.keys(T);setTrade(ks[any(ks.length,ks.indexOf(trade))])}
-    do design=any(D.length,now);while(trade==='Salon'&&D[design][0]==='full'); // lettering would cover the face in that photo
-    setInk(any(C.length,ink));swap()};
+    setStyle(SK[any(SK.length,SK.indexOf(style))]);setInk(any(C.length,ink));swap()};
   document.querySelectorAll('.sizes button').forEach(b=>b.onclick=()=>{press(b.parentNode,b);$('mock').classList.toggle('phone',b.dataset.s==='phone')});
 
   // the sample scrolls only after a click, so it never traps the page
@@ -519,23 +615,25 @@ form.addEventListener('submit',async e=>{
     if(i>=0)to($('rest').children[i].offsetTop-scr.offsetTop);else if(e.target.classList.contains('cta'))to($('rest').children[2].offsetTop-scr.offsetTop)};
   document.addEventListener('pointerdown',e=>{if(!e.target.closest('#scr,#tour'))scr.classList.remove('on')});
 
-  const link=()=>'https://apexsitestudios.com/?'+new URLSearchParams({...($('biz').value.trim()&&{name:$('biz').value.trim()}),type:trade,color:C[ink][1].slice(1).toLowerCase(),...(design!==null&&{look:design+1})})+'#try';
+  const link=()=>'https://apexsitestudios.com/?'+new URLSearchParams({...($('biz').value.trim()&&{name:$('biz').value.trim()}),type:trade,color:C[ink][1].slice(1).toLowerCase(),look:style.toLowerCase()})+'#try';
   $('copy').onclick=async()=>{const b=$('copy'),o=$('linkout');
     try{await navigator.clipboard.writeText(link());b.textContent='Link copied';setTimeout(()=>b.textContent='Copy link to this design',2200)}
     catch{o.hidden=false;o.value=link();o.focus();o.select()}};
   $('claim').onclick=()=>{
     const f=$('contactForm'),n=$('biz').value.trim();
     if(f.elements.business){if(n)f.elements.business.value=n;
-      if(!f.elements.message.value||f.dataset.auto===f.elements.message.value)f.dataset.auto=f.elements.message.value=`I tried the homepage preview (${trade.toLowerCase()}, ${C[ink][0].toLowerCase()}) and I'd like my free homepage idea.\n\nMy design: ${link()}`;
+      if(!f.elements.message.value||f.dataset.auto===f.elements.message.value)f.dataset.auto=f.elements.message.value=`I tried the homepage preview (${trade.toLowerCase()}, ${style.toLowerCase()} style, ${C[ink][0].toLowerCase()}) and I'd like my free homepage idea.\n\nMy design: ${link()}`;
       f.elements.name.focus({preventScroll:true})}
     $('contact').scrollIntoView()};
 
   // open a shared design
   const q=new URLSearchParams(location.search),same=(a,b)=>a.toLowerCase()===(b||'').toLowerCase(),
-    qt=Object.keys(T).find(k=>same(k,q.get('type'))),qc=C.findIndex(c=>same(c[1].slice(1),q.get('color'))),ql=+q.get('look');
+    qt=Object.keys(T).find(k=>same(k,q.get('type'))),qc=C.findIndex(c=>same(c[1].slice(1),q.get('color'))),
+    // links copied before styles had names used a number
+    ql=SK.find(k=>same(k,q.get('look')))||[,'Luxury','Luxury','Professional','Retro','Luxury','Soft','Retro','Professional'][q.get('look')];
   if(q.get('name')){$('biz').value=q.get('name').slice(0,28);$('tryh').textContent=`${$('biz').value}, meet your new site.`}
-  setTrade(qt||'Florist');picked=!!qt;setInk(qc>=0?qc:T[trade][9]);chosen=qc>=0;
-  if(Number.isInteger(ql)&&D[ql-1])design=ql-1;
+  setTrade(qt||'Florist');picked=!!qt;setInk(qc>=0?qc:T[trade][7]);chosen=qc>=0;
+  setStyle(ql||T[trade][1]);styled=!!ql;
   show();
   // the climb above changes height while it loads, so hold the page here until it settles or the visitor takes over
   if(location.hash==='#try'&&location.search)addEventListener('load',()=>{
