@@ -90,11 +90,15 @@ legend,.controls label{font-weight:700;margin-bottom:10px;display:block}
 .trades button{border:2px solid var(--mist);background:#fff;border-radius:999px;padding:9px 15px;font-weight:600;font-size:.98rem;min-height:44px}
 .trades button:hover{border-color:var(--navy)}
 .trades button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
-.inks{display:flex;gap:10px}
+.inks{display:grid;grid-template-columns:repeat(5,44px);gap:12px 14px}
 .inks button{width:44px;height:44px;border-radius:50%;border:4px solid var(--paper);background:var(--c);box-shadow:0 0 0 2px var(--mist)}
 .inks button[aria-pressed=true]{box-shadow:0 0 0 3px var(--navy)}
+.mix{width:100%;min-height:52px;border:2px solid var(--navy);border-radius:999px;background:none;font-weight:700;font-stretch:110%;transition:background .15s,color .15s}
+.mix:hover{background:var(--navy);color:#fff}
 .view{min-width:0}
-.sizes{display:flex;gap:18px;justify-content:flex-end;margin-bottom:12px}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:12px}
+.tour{background:none;border:0;padding:8px 2px;min-height:44px;font-weight:600;text-decoration:underline;text-decoration-color:var(--sign);text-decoration-thickness:3px;text-underline-offset:6px}
+.sizes{display:flex;gap:18px}
 .sizes button{background:none;border:0;font-weight:600;padding:8px 2px;border-bottom:3px solid transparent;min-height:44px}
 .sizes button[aria-pressed=true]{border-color:var(--sign)}
 .mock{margin:0 auto;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 50px 90px -50px rgba(8,22,41,.65),0 0 0 1px rgba(16,36,62,.12);transition:max-width .55s cubic-bezier(.6,0,.2,1);max-width:900px}
@@ -102,6 +106,25 @@ legend,.controls label{font-weight:700;margin-bottom:10px;display:block}
 .bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#E6EBEA}
 .bar i{width:10px;height:10px;border-radius:50%;background:#B9C6C4;flex:none}
 .bar em{font-style:normal;font-size:.85rem;margin-left:10px;background:#fff;padding:3px 14px;border-radius:999px;color:#42546A;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scr{height:560px;overflow:hidden;background:#fff;color:#17202B;font-family:var(--body);cursor:pointer;scrollbar-width:thin}
+.scr.on{overflow-y:auto;cursor:auto}
+.rest{container-type:inline-size}
+.rest .t{font:var(--w) 2.5rem/1.08 var(--head);text-wrap:balance;overflow-wrap:anywhere}
+.rest .cta{display:inline-block;background:var(--ac);color:var(--on);padding:13px 22px;font-weight:700;border-radius:var(--r)}
+.r-serv{padding:64px 28px}
+.r-serv ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:32px}
+.r-serv li{border-top:3px solid var(--ac);padding-top:14px}
+.r-serv b{display:block;font:var(--w) 1.35rem/1.2 var(--head);margin-bottom:6px}
+.r-say{display:grid;grid-template-columns:1.2fr 1fr;background:var(--ground)}
+.r-say img{width:100%;height:380px;object-fit:cover}
+.r-say .t{align-self:center;padding:36px 32px}
+.r-visit{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding:64px 28px}
+.r-visit p{margin:12px 0 22px}
+.r-visit ul{list-style:none;align-self:center}
+.r-visit li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(23,32,43,.16)}
+.r-visit li.now{font-weight:700}
+.r-foot{background:#17202B;color:#fff;padding:36px 28px}
+.r-foot b{display:block;font:var(--w) 1.6rem/1.1 var(--head);margin-bottom:6px;overflow-wrap:anywhere}
 .pg{container-type:inline-size;height:560px;position:relative;overflow:hidden;color:#fff;background:var(--ink);font-family:var(--body)}
 .pg>*{position:absolute}
 .pg img{width:100%;height:100%;object-fit:cover}
@@ -114,9 +137,9 @@ legend,.controls label{font-weight:700;margin-bottom:10px;display:block}
 .pg .tx p{margin:14px 0 22px;font-size:1.05rem;max-width:34ch}
 .pg .cta{display:inline-block;background:var(--ac);color:var(--on);padding:13px 22px;font-weight:700;border-radius:var(--r)}
 /* full photo */
-.pg[data-l=full] .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.08) 35%,rgba(0,0,0,.78))}
+.pg[data-l=full] .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.12) 32%,rgba(0,0,0,.8))}
 .pg[data-l=full] .tx{left:0;right:0;bottom:0;padding-bottom:36px}
-.pg[data-l=full] .h{font-size:5.4rem;max-width:11ch}
+.pg[data-l=full] .h{font-size:4.9rem;max-width:12ch}
 /* split */
 .pg[data-l=split]{background:var(--ground);color:var(--ink)}
 .pg[data-l=split] .ph{left:52%}
@@ -135,6 +158,11 @@ legend,.controls label{font-weight:700;margin-bottom:10px;display:block}
 .pg[data-l=sign] .cta{background:var(--on);color:var(--ac)}
 .pg:not([data-l=sign]) .big-name{display:none}
 @container (max-width:560px){
+  .r-serv,.r-visit{padding:44px 20px}
+  .r-serv ul,.r-say,.r-visit{grid-template-columns:1fr}
+  .rest .t{font-size:2rem}
+  .r-say img{height:240px}.r-say .t{padding:30px 20px}
+  .r-foot{padding:32px 20px}
   .pg header span{display:none}
   .pg header{padding:18px 20px}
   .pg .tx{padding:20px}
@@ -150,7 +178,10 @@ legend,.controls label{font-weight:700;margin-bottom:10px;display:block}
   .pg[data-l=sign] .tx p{margin:8px 0 14px;font-size:1rem}
 }
 .claim{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin-top:30px}
-.claim p{max-width:44ch}
+.claim p{max-width:36ch}
+.claim div{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}
+.copy{background:none;border:0;min-height:44px}
+.linkout{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--navy)}
 
 /* work: real captures that travel with your scroll */
 .work{background:var(--navy);color:var(--paper)}
@@ -227,7 +258,7 @@ footer strong{color:var(--paper);font-size:1.05rem}
   .contact .wrap{grid-template-columns:1fr;gap:36px}
 }
 @media (max-width:560px){
-  .pg{height:520px}
+  .pg,.scr{height:520px}
   .sizes{display:none}
   .incl{columns:1}
   .plan{padding:24px 14px 28px 0}.plan+.plan{padding-left:16px}
@@ -295,21 +326,22 @@ footer strong{color:var(--paper);font-size:1.05rem}
 </header>
 
 <section class="try" id="try"><div class="wrap">
-  <h2>Type your name. See your site.</h2>
+  <h2 id="tryh">Type your name. See your site.</h2>
   <p class="lede">A quick taste of what your homepage could look like. The real one is designed from scratch around your business.</p>
   <div class="rig">
     <div class="controls">
       <div><label for="biz">Business name</label><input class="name" id="biz" maxlength="28" autocomplete="organization" placeholder="Rosie’s Flowers"></div>
       <fieldset><legend>What you do</legend><div class="trades" id="trades"></div></fieldset>
       <fieldset><legend>Your color</legend><div class="inks" id="inks"></div></fieldset>
+      <button class="mix" type="button" id="mix">Surprise me</button>
     </div>
     <div class="view">
-      <div class="sizes" role="group" aria-label="Preview size"><button type="button" aria-pressed="true" data-s="">Computer</button><button type="button" aria-pressed="false" data-s="phone">Phone</button></div>
-      <div class="mock" id="mock" aria-label="Preview of your homepage" role="img">
+      <div class="tools"><button class="tour" type="button" id="tour">See the whole page</button><div class="sizes" role="group" aria-label="Preview size"><button type="button" aria-pressed="true" data-s="">Computer</button><button type="button" aria-pressed="false" data-s="phone">Phone</button></div></div>
+      <div class="mock" id="mock" aria-label="Preview of your homepage" role="group">
         <div class="bar"><i></i><i></i><i></i><em id="url"></em></div>
-        <div class="pg" id="pg"><div class="ph"><img id="m-img" alt=""></div><header><b id="m-name"></b><span id="m-nav"></span></header><div class="big-name" id="m-big"></div><div class="tx"><div class="h" id="m-h"></div><p id="m-p"></p><span class="cta" id="m-cta"></span></div></div>
+        <div class="scr" id="scr" tabindex="-1"><div class="pg" id="pg"><div class="ph"><img id="m-img" alt=""></div><header><b id="m-name"></b><span id="m-nav"></span></header><div class="big-name" id="m-big"></div><div class="tx"><div class="h" id="m-h"></div><p id="m-p"></p><span class="cta" id="m-cta"></span></div></div><div class="rest" id="rest"></div></div>
       </div>
-      <div class="claim"><p>Like where this is going? We’ll send you a free homepage idea made for your business.</p><button class="btn" type="button" id="claim">Get my free idea</button></div>
+      <div class="claim"><p>Like where this is going? We’ll send you a free homepage idea made for your business.</p><div><button class="link copy" type="button" id="copy">Copy link to this design</button><button class="btn" type="button" id="claim">Get my free idea</button></div><input class="linkout" id="linkout" readonly hidden aria-label="Link to this design"></div>
     </div>
   </div>
 </div></section>
@@ -400,52 +432,124 @@ form.addEventListener('submit',async e=>{
 });
 </script>
 <script>
-// Homepage preview: name, trade and colour redraw the mock-up as you go.
+// Homepage preview: name, trade and colour redraw the sample site as you go.
+// A design can be opened straight from a link: /?name=VIP+Maids&type=Cleaning&color=1f5fd0&look=2#try
 (()=>{
   const $=i=>document.getElementById(i),A='Anton',Y='"Young Serif",Georgia,serif',O='Outfit,sans-serif',W='Archivo,sans-serif';
-  // trade: [photo, layout, heading font, weight, sample name, headline, line, button, nav, default colour, radius]
+  const G='assets/img/',S='samples/',DAY=['9 to 6','9 to 4','Closed'],FOOD=['7 to 4','7 to 5','8 to 3'];
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // trade: [photo, layout, heading font, weight, sample name, headline, line, button, nav, default colour, radius,
+  //         second photo, services, statement, hours]
   const T={
-    Florist:['florist','split',Y,400,'Rosie’s Flowers','Flowers for every good reason','Hand-tied bouquets, made fresh this morning.','Order a bouquet','Shop,Weddings,Visit',3,'999px'],
-    Barber:['barber','sign',A,400,'Main St Barbers','Walk in shaggy. Walk out sharp.','Cuts, fades and hot towel shaves.','Book a chair','Services,Barbers,Hours',0,'0'],
-    'Café':['cafe','full',O,700,'Corner Cup','Your morning starts here','Good coffee, warm pastries and a seat by the window.','See the menu','Menu,Hours,Find us',0,'999px'],
-    Bakery:['bakery','sign',Y,400,'Golden Crust','Baked early. Gone by noon.','Bread, cakes and pastries from scratch.','Order ahead','Bread,Cakes,Orders',4,'8px'],
-    Electrician:['electrician','split',W,800,'Bright Electric','Wired right the first time','Repairs, panels and installs, explained in plain English.','Get a quote','Services,Areas,Call',1,'6px'],
-    Landscaper:['lawn','full',O,600,'Green Acre','Come home to a better yard','Design, planting and weekly care.','Book a visit','Services,Projects,Quote',2,'8px'],
-    Restaurant:['bistro','full',Y,400,'The Long Table','Pull up a chair','Seasonal plates and a short, good wine list.','Reserve a table','Menu,Hours,Book',4,'0'],
-    Gym:['gym','full',A,400,'Iron House','Stronger starts today','Coaching and classes for every level.','Try a free class','Classes,Coaches,Join',0,'0']};
-  const C=[['Orange','#F26A1B','#1A0D04','#FFF1E8'],['Blue','#1F5FD0','#FFFFFF','#EAF1FD'],['Green','#1F7A4D','#FFFFFF','#E9F4EE'],['Rose','#C22F5B','#FFFFFF','#FCEBF0'],['Gold','#F2B632','#1F1600','#FDF5E0']];
-  let trade='Florist',ink=3,chosen=false;
+    Florist:['florist','split',Y,400,'Rosie’s Flowers','Flowers for every good reason','Hand-tied bouquets, made fresh this morning.','Order a bouquet','Shop,Weddings,Visit',3,'999px',S+'greenline-landscaping/img/seedlings.jpg',['Bouquets|Ready today or ordered ahead.','Weddings|From buttonholes to full arches.','Subscriptions|Fresh stems on your table every week.'],'Picked at dawn, on your table by lunch',DAY],
+    Barber:['barber','sign',A,400,'Main St Barbers','Walk in shaggy. Walk out sharp.','Cuts, fades and hot towel shaves.','Book a chair','Services,Barbers,Hours',0,'0',G+'barber.jpg',['Haircuts|Scissors, clippers or both.','Fades|Skin, taper or drop.','Shaves|Hot towel, straight razor.'],'Take a seat. We’ll take it from here.',DAY],
+    Salon:['counter','split',O,600,'Studio Lane','Feel like yourself, only better','Color, cuts and care from people who listen.','Book your visit','Services,Team,Hours',8,'999px',G+'counter.jpg',['Color|Balayage, gloss and gray blending.','Cuts|Shaped to suit how you wear it.','Treatments|Repair, shine and softness.'],'Good hair days start here',DAY],
+    'Café':['cafe','full',O,700,'Corner Cup','Your morning starts here','Good coffee, warm pastries and a seat by the window.','See the menu','Menu,About,Hours',0,'999px',G+'coffee.jpg',['Coffee|Espresso, pour over and cold brew.','Bakes|Out of the oven all morning.','Lunch|Sandwiches, soup and salads.'],'Stay for one more cup',FOOD],
+    Bakery:['bakery','sign',Y,400,'Golden Crust','Baked early. Gone by noon.','Bread, cakes and pastries from scratch.','Order ahead','Bread,About,Orders',4,'8px',G+'coffee.jpg',['Bread|Sourdough, rye and seeded loaves.','Cakes|Made to order for any occasion.','Pastries|Flaky, buttery and still warm.'],'Follow the smell of warm bread',FOOD],
+    Restaurant:['bistro','full',Y,400,'The Long Table','Pull up a chair','Seasonal plates and a short, good wine list.','Reserve a table','Menu,About,Hours',4,'0',S+'harbor-bistro/img/table.jpg',['Dinner|A menu that moves with the season.','Private events|The whole room, just for you.','Wine|A short list, chosen carefully.'],'Come hungry. Stay late.',['5 to 10','5 to 11','4 to 9']],
+    Gym:['gym','full',A,400,'Iron House','Stronger starts today','Coaching and classes for every level.','Try a free class','Classes,Coaches,Join',0,'0',S+'ironworks-fitness/img/coach.jpg',['Coaching|One to one, built around your goal.','Classes|Small groups, all levels.','Open gym|Racks, rowers and room to move.'],'Your first rep is the hardest one',['5 to 10','7 to 6','8 to 4']],
+    Landscaper:['lawn','full',O,600,'Green Acre','Come home to a better yard','Design, planting and weekly care.','Book a visit','Services,Projects,Quote',2,'8px',S+'greenline-landscaping/img/path.jpg',['Design|A plan you can see before we dig.','Planting|Beds, trees and new lawns.','Weekly care|Mowed, edged and tidied.'],'The best room in the house is outside',DAY],
+    Electrician:['electrician','split',W,800,'Bright Electric','Wired right the first time','Repairs, panels and installs, explained in plain English.','Get a quote','Services,About,Call',1,'6px',S+'greenline-landscaping/img/home.jpg',['Repairs|Outlets, breakers and flickering lights.','Panels|Upgrades that keep up with your home.','Installs|Lighting, fans and car chargers.'],'Lights on. Worries off.',DAY],
+    Cleaning:['@'+S+'greenline-landscaping/img/yard.jpg','split',O,600,'Fresh Start','Come home to clean','Homes and offices, spotless on your schedule.','Get a price','Services,About,Hours',1,'10px',S+'greenline-landscaping/img/home.jpg',['Homes|Weekly, biweekly or one time.','Deep cleans|Every corner, top to bottom.','Offices|Before you open or after you close.'],'Take your weekends back',DAY],
+    Shop:['checkout','split',W,800,'Market & Main','Good things, close to home','Stop in, look around and ask us anything.','Plan your visit','Shop,About,Hours',5,'6px',G+'counter.jpg',['In store|Come in and see it for yourself.','Order ahead|We’ll have it ready at the counter.','Gift cards|For when you can’t decide.'],'The local name people remember',DAY]};
+  const C=[['Orange','#F26A1B','#1A0D04','#FFF1E8'],['Blue','#1F5FD0','#FFFFFF','#EAF1FD'],['Green','#1F7A4D','#FFFFFF','#E9F4EE'],['Rose','#C22F5B','#FFFFFF','#FCEBF0'],['Gold','#F2B632','#1F1600','#FDF5E0'],
+    ['Navy','#1C3A63','#FFFFFF','#ECF0F6'],['Teal','#11646B','#FFFFFF','#E8F2F2'],['Burgundy','#7B2436','#FFFFFF','#F7ECEE'],['Plum','#5E3370','#FFFFFF','#F3EDF6'],['Charcoal','#2B3038','#FFFFFF','#EFF1F3']];
+  // the only looks "Surprise me" can choose: each is a complete, tested pairing of layout, lettering and corners
+  const D=[['split',Y,400,'999px'],['full',O,600,'10px'],['split',W,800,'6px'],['sign',Y,400,'8px'],['full',Y,400,'0'],['split',O,600,'10px'],['sign',A,400,'0'],['full',W,800,'6px']];
+  let trade='Florist',ink=3,design=null,chosen=false,picked=false,turn=0;
   const press=(box,b)=>{for(const x of box.children)x.setAttribute('aria-pressed',x===b)};
+  const src=t=>t[0][0]==='@'?t[0].slice(1):G+t[0]+'.jpg';
+  const name=()=>$('biz').value.trim()||T[trade][4];
+  const el=(tag,txt,cls)=>Object.assign(document.createElement(tag),{textContent:txt||'',className:cls||''});
   function show(){
-    const t=T[trade],n=$('biz').value.trim()||t[4],c=C[ink],s=$('pg').style;
-    $('pg').dataset.l=t[1];
-    s.setProperty('--head',t[2]);s.setProperty('--w',t[3]);s.setProperty('--body',t[2]===W?W:O);s.setProperty('--ac',c[1]);s.setProperty('--on',c[2]);s.setProperty('--ground',c[3]);s.setProperty('--ink','#17202B');s.setProperty('--r',t[10]);
-    $('m-img').src='assets/img/'+t[0]+'.jpg';
-    $('m-name').textContent=$('m-big').textContent=n;$('m-h').textContent=t[5];$('m-p').textContent=t[6];$('m-cta').textContent=t[7];
-    $('m-nav').replaceChildren(...t[8].split(',').map(x=>Object.assign(document.createElement('span'),{textContent:x})));
+    const t=T[trade],c=C[ink],s=$('mock').style,[lay,font,wt,rad]=design===null?[t[1],t[2],t[3],t[10]]:D[design];
+    $('pg').dataset.l=lay;
+    s.setProperty('--head',font);s.setProperty('--w',wt);s.setProperty('--body',font===W?W:O);s.setProperty('--ac',c[1]);s.setProperty('--on',c[2]);s.setProperty('--ground',c[3]);s.setProperty('--ink','#17202B');s.setProperty('--r',rad);
+    $('m-img').src=src(t);$('m-h').textContent=t[5];$('m-p').textContent=t[6];$('m-cta').textContent=t[7];
+    $('m-nav').replaceChildren(...t[8].split(',').map(x=>el('span',x)));
+    // the rest of the page
+    const day=new Date().getDay(),serv=el('div','','r-serv'),say=el('div','','r-say'),visit=el('div','','r-visit'),foot=el('div','','r-foot');
+    const ul=el('ul');ul.append(...t[12].map(x=>{const[a,b]=x.split('|'),li=el('li');li.append(el('b',a),b);return li}));serv.append(el('div','What we do','t'),ul);
+    const im=Object.assign(new Image,{src:t[11],alt:''});say.append(im,el('div',t[13],'t'));
+    const hrs=el('ul');hrs.append(...[['Monday to Friday',day>0&&day<6],['Saturday',day===6],['Sunday',day===0]].map(([d,now],i)=>{const li=el('li','',now?'now':'');li.append(el('span',d),el('span',t[14][i]));return li}));
+    const left=el('div');left.append(el('div','Come say hello','t'),el('p','Your address, map and phone number go here, one tap from a call.'),el('span',t[7],'cta'));visit.append(left,hrs);
+    foot.append(Object.assign(el('b'),{id:'m-foot'}),t[6]);$('rest').replaceChildren(serv,say,visit,foot);
+    label()}
+  function label(){const n=name();
+    $('m-name').textContent=$('m-big').textContent=$('m-foot').textContent=n;
     $('url').textContent=(n.normalize('NFD').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]/g,'')||'yourbusiness')+'.com';
-    fit();$('mock').setAttribute('aria-label',`Preview homepage for ${n}: ${t[5]}`);
-  }
+    fit();$('mock').setAttribute('aria-label',`Preview homepage for ${n}: ${T[trade][5]}`)}
   // painted-sign layout: biggest lettering that still clears the photo
-  function fit(){if($('pg').dataset.l!=='sign')return;const e=$('m-big'),s=$('pg').style,ph=$('pg').querySelector('.ph');
+  function fit(){if($('pg').dataset.l!=='sign')return;const e=$('m-big'),s=$('mock').style,ph=$('pg').querySelector('.ph');
     for(let k=8.5;k>=2;k-=.25){s.setProperty('--ns',k+'rem');if(e.offsetTop+e.offsetHeight<=ph.offsetTop-6&&[...e.textContent.split(/\s+/)].every(w=>{const c=fit.c||(fit.c=document.createElement('canvas').getContext('2d')),g=getComputedStyle(e);c.font=g.fontWeight+' '+g.fontSize+' '+g.fontFamily;return c.measureText(w).width<=e.clientWidth}))break}}
   new ResizeObserver(fit).observe($('pg'));document.fonts&&document.fonts.addEventListener('loadingdone',fit);
-  for(const k in T){const b=Object.assign(document.createElement('button'),{type:'button',textContent:k});b.setAttribute('aria-pressed',k===trade);
-    b.onclick=()=>{trade=k;press($('trades'),b);if(!chosen){ink=T[k][9];press($('inks'),$('inks').children[ink])}show()};$('trades').append(b)}
-  C.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.style.setProperty('--c',c[1]);b.setAttribute('aria-label',c[0]);b.setAttribute('aria-pressed',i===ink);
-    b.onclick=()=>{ink=i;chosen=true;press($('inks'),b);show()};$('inks').append(b)});
-  $('biz').oninput=show;
+
+  // a new design fades in only once its photo is ready, so nothing pops or flashes
+  const scr=$('scr');
+  async function swap(){
+    const me=++turn,im=new Image;im.src=src(T[trade]);
+    const ready=Promise.race([im.decode().catch(()=>{}),new Promise(r=>setTimeout(r,1500))]);
+    if(calm||!scr.animate){await ready;if(me===turn){scr.scrollTop=0;show()}return}
+    const out=scr.animate([{opacity:getComputedStyle(scr).opacity},{opacity:0}],{duration:160,easing:'ease-in',fill:'forwards'});
+    await Promise.all([out.finished.catch(()=>{}),ready]);if(me!==turn)return;
+    scr.scrollTop=0;show();
+    scr.animate([{opacity:0},{opacity:1}],{duration:420,easing:'ease-out'});out.cancel();
+    $('m-img').animate([{transform:'scale(1.05)'},{transform:'none'}],{duration:900,easing:'cubic-bezier(.1,.7,.2,1)'})}
+
+  const setTrade=k=>{trade=k;press($('trades'),[...$('trades').children].find(b=>b.textContent===k));$('biz').placeholder=T[k][4]};
+  const setInk=i=>{ink=i;press($('inks'),$('inks').children[i])};
+  for(const k in T){const b=Object.assign(document.createElement('button'),{type:'button',textContent:k});
+    b.onclick=()=>{picked=true;design=null;setTrade(k);if(!chosen)setInk(T[k][9]);swap()};$('trades').append(b)}
+  C.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.style.setProperty('--c',c[1]);b.setAttribute('aria-label',c[0]);
+    b.onclick=()=>{chosen=true;setInk(i);swap()};$('inks').append(b)});
+  $('biz').oninput=label;
+  $('mix').onclick=()=>{
+    const any=(n,not)=>{let x;do x=Math.random()*n|0;while(x===not);return x},now=design===null?D.findIndex(d=>d[0]===T[trade][1]&&d[1]===T[trade][2]):design;
+    // once they've said who they are, keep their trade and only change the design
+    if(!picked&&!$('biz').value.trim()){const ks=Object.keys(T);setTrade(ks[any(ks.length,ks.indexOf(trade))])}
+    do design=any(D.length,now);while(trade==='Salon'&&D[design][0]==='full'); // lettering would cover the face in that photo
+    setInk(any(C.length,ink));swap()};
   document.querySelectorAll('.sizes button').forEach(b=>b.onclick=()=>{press(b.parentNode,b);$('mock').classList.toggle('phone',b.dataset.s==='phone')});
+
+  // the sample scrolls only after a click, so it never traps the page
+  const to=y=>{scr.classList.add('on');scr.scrollTo({top:y,behavior:calm?'auto':'smooth'})};
+  $('tour').onclick=()=>to(scr.scrollTop>40?0:$('pg').offsetHeight);
+  scr.onscroll=()=>{$('tour').textContent=scr.scrollTop>40?'Back to the top':'See the whole page'};
+  scr.onclick=e=>{scr.classList.add('on');const i=[...$('m-nav').children].indexOf(e.target);
+    if(i>=0)to($('rest').children[i].offsetTop-scr.offsetTop);else if(e.target.classList.contains('cta'))to($('rest').children[2].offsetTop-scr.offsetTop)};
+  document.addEventListener('pointerdown',e=>{if(!e.target.closest('#scr,#tour'))scr.classList.remove('on')});
+
+  const link=()=>'https://apexsitestudios.com/?'+new URLSearchParams({...($('biz').value.trim()&&{name:$('biz').value.trim()}),type:trade,color:C[ink][1].slice(1).toLowerCase(),...(design!==null&&{look:design+1})})+'#try';
+  $('copy').onclick=async()=>{const b=$('copy'),o=$('linkout');
+    try{await navigator.clipboard.writeText(link());b.textContent='Link copied';setTimeout(()=>b.textContent='Copy link to this design',2200)}
+    catch{o.hidden=false;o.value=link();o.focus();o.select()}};
   $('claim').onclick=()=>{
     const f=$('contactForm'),n=$('biz').value.trim();
     if(f.elements.business){if(n)f.elements.business.value=n;
-      if(!f.elements.message.value||f.dataset.auto===f.elements.message.value)f.dataset.auto=f.elements.message.value=`I tried the homepage preview (${trade.toLowerCase()}, ${C[ink][0].toLowerCase()}) and I'd like my free homepage idea.`;
+      if(!f.elements.message.value||f.dataset.auto===f.elements.message.value)f.dataset.auto=f.elements.message.value=`I tried the homepage preview (${trade.toLowerCase()}, ${C[ink][0].toLowerCase()}) and I'd like my free homepage idea.\n\nMy design: ${link()}`;
       f.elements.name.focus({preventScroll:true})}
     $('contact').scrollIntoView()};
-  show();
 
+  // open a shared design
+  const q=new URLSearchParams(location.search),same=(a,b)=>a.toLowerCase()===(b||'').toLowerCase(),
+    qt=Object.keys(T).find(k=>same(k,q.get('type'))),qc=C.findIndex(c=>same(c[1].slice(1),q.get('color'))),ql=+q.get('look');
+  if(q.get('name')){$('biz').value=q.get('name').slice(0,28);$('tryh').textContent=`${$('biz').value}, meet your new site.`}
+  setTrade(qt||'Florist');picked=!!qt;setInk(qc>=0?qc:T[trade][9]);chosen=qc>=0;
+  if(Number.isInteger(ql)&&D[ql-1])design=ql-1;
+  show();
+  // the climb above changes height while it loads, so hold the page here until it settles or the visitor takes over
+  if(location.hash==='#try'&&location.search)addEventListener('load',()=>{
+    let held=true;const end=performance.now()+4000,free=()=>{held=false};
+    for(const k of ['wheel','touchstart','pointerdown','keydown'])addEventListener(k,free,{once:true,passive:true});
+    const hold=()=>{if(!held||performance.now()>end)return;
+      if(Math.abs($('try').getBoundingClientRect().top)>1)$('try').scrollIntoView({behavior:'instant'});
+      requestAnimationFrame(hold)};
+    hold()});
+})();
+
+(()=>{
   // nav gets a solid bar once the climb is behind you; sample captures glide with your scroll
-  const nav=document.querySelector('nav'),climb=$('top');
+  const nav=document.querySelector('nav'),climb=document.getElementById('top');
   // Positions are measured once, not on every scroll, and each capture eases toward
   // its target every frame, so uneven touch scrolling never shows as a jump.
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
