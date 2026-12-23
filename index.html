@@ -189,6 +189,9 @@ form button{font-weight:700;font-stretch:110%;background:var(--navy);color:var(-
 form button:hover{background:#1B3657}
 .hp{position:absolute;left:-9999px;width:1px!important;height:1px;opacity:0}
 .status:empty{display:none}
+.status{padding:14px 16px;border-radius:10px;background:#fff;border-left:5px solid var(--navy)}
+.status.err{border-left-color:#B42318}
+form button:disabled{opacity:.6;cursor:wait}
 .sent{display:grid;gap:10px}
 .sent h3{font-stretch:125%;font-weight:800;font-size:1.6rem}
 
@@ -351,7 +354,7 @@ footer p{color:var(--glass);font-size:.95rem}
     <h2>Let’s get you up there.</h2>
     <p class="lede">Send a few details. We reply within one business day with a free idea for your homepage.</p>
   </div>
-  <form id="contactForm" action="https://formsubmit.co/e638122342c230acf53ca74a2d386738" method="POST">
+  <form id="contactForm" action="https://formsubmit.co/abenassaya@gmail.com" method="POST">
     <input type="hidden" name="_subject" value="New website inquiry from Apex Site Studios">
     <input type="hidden" name="_template" value="table">
     <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -376,20 +379,18 @@ footer p{color:var(--glass);font-size:.95rem}
 const form=document.getElementById('contactForm');
 form.addEventListener('submit',async e=>{
   e.preventDefault();
-  // Show the thank-you right away; the message keeps sending in the background
-  // (keepalive lets it finish even if the visitor leaves the page).
-  const data=new FormData(form);
-  const url=form.action.replace('formsubmit.co/','formsubmit.co/ajax/');
-  const first=form.name.value.trim().split(' ')[0].replace(/[<>&"]/g,'');
-  form.innerHTML=`<div class="sent" role="status"><h3>Thanks, ${first}.</h3><p>We got your details and will reply within one business day.</p></div>`;
+  const btn=form.querySelector('button'),status=form.querySelector('.status');
+  btn.disabled=true;btn.textContent='Sending…';status.textContent='';status.classList.remove('err');
   try{
-    const res=await fetch(url,{method:'POST',headers:{Accept:'application/json'},body:data,keepalive:true});
-    const out=await res.json().catch(()=>({}));
-    if(!res.ok||out.success==='false'||out.success===false)throw new Error(out.message||'Request failed');
+    const res=await fetch(form.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{Accept:'application/json'},body:new FormData(form)});
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok||data.success==='false'||data.success===false)throw new Error(data.message||'Request failed');
+    const first=form.name.value.trim().split(' ')[0];
+    form.innerHTML=`<div class="sent" role="status"><h3>Thanks, ${first.replace(/[<>&"]/g,'')}.</h3><p>We got your details and will reply within one business day.</p></div>`;
   }catch(err){
-    // Rare: if it truly failed while they're still here, tell them how to reach us.
-    const p=form.querySelector('.sent p');
-    if(p)p.textContent="Hmm, that didn't go through. Please email abenassaya@gmail.com and we'll get right back to you.";
+    status.classList.add('err');
+    status.textContent="Your message didn't send. Check your connection and try again, or email abenassaya@gmail.com.";
+    btn.disabled=false;btn.textContent='Send details';
   }
 });
 </script>
